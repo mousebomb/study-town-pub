@@ -88,7 +88,7 @@ npm run test:gen     # 每个生成器 500 轮，字段完整 / 答案非空 / �
 
 ## 美术
 
-素材由 mbai-platform（局域网 `192.168.50.8:8000`）生成，管线与 prompt 见 [docs/art.md](./docs/art.md)。
+素材由 [mbai-platform](https://github.com/mousebomb/mbai-platform)（局域网 `192.168.50.8:8000`）生成，管线与 prompt 见 [docs/art.md](./docs/art.md)。
 
 - 角色：9 套整身立绘（校服 + 8 套换装），`public/assets/outfit/*.webp`
 - 地图：建筑、地面、点缀、中央小镇全景，`public/assets/map/*.webp`
