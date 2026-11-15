@@ -1,0 +1,14 @@
+{
+  "name": "知识小镇",
+  "short_name": "知识小镇",
+  "description": "小学四年级数学的养成系小镇棋盘游戏",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFBF2",
+  "theme_color": "#D3E9FA",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

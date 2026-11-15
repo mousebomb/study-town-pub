@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "ui/nav-wardrobe",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 96,
+    "params": {
+      "prompt": "一个木质衣架，上面挂着一条粉色小裙子，没有挂衣杆，孤立摆放，图标化造型，扁平加轻微立体感，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 7201
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "ui/nav-pet",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 96,
+    "params": {
+      "prompt": "一个圆润可爱的动物爪印，暖棕色，肉垫饱满，图标化造型，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 7102
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "ui/nav-room",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 96,
+    "params": {
+      "prompt": "一张小巧的布艺双人沙发，暖橙色，靠背和扶手圆润，图标化造型，2.5D 视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 7103
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "ui/nav-mistakes",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 96,
+    "params": {
+      "prompt": "一本摊开的笔记本，米色纸页，页面上夹着一支红色铅笔，图标化造型，2.5D 斜俯视视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 7104
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "ui/nav-settings",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 96,
+    "params": {
+      "prompt": "一枚圆润的金属齿轮，暖灰色，齿数不多，中间有圆孔，图标化造型，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 7105
+    },
+    "matting": true,
+    "trim": true
+  }
+]

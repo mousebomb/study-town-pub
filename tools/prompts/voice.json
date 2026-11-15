@@ -1,0 +1,138 @@
+{
+  "_note": "鼓励语音清单。voice 在 narrator_f / narrator_m / hero / heroine 里轮换，instruct 决定情绪和语速。改完跑 node tools/gen-voice.mjs 重新生成。",
+  "clips": [
+    {
+      "id": "praise-low-1",
+      "tier": "low",
+      "text": "答对啦！",
+      "voice": "narrator_f",
+      "instruct": "开心地说，稍快",
+      "speed": 1.15
+    },
+    {
+      "id": "praise-low-2",
+      "tier": "low",
+      "text": "不错哦！",
+      "voice": "hero",
+      "instruct": "带笑地说，稍快",
+      "speed": 1.15
+    },
+    {
+      "id": "praise-low-3",
+      "tier": "low",
+      "text": "算得真准！",
+      "voice": "heroine",
+      "instruct": "轻快地说，稍快",
+      "speed": 1.2
+    },
+    {
+      "id": "praise-low-4",
+      "tier": "low",
+      "text": "这题稳了！",
+      "voice": "narrator_m",
+      "instruct": "赞许地说，稍快",
+      "speed": 1.15
+    },
+    {
+      "id": "praise-low-5",
+      "tier": "low",
+      "text": "就是这样！",
+      "voice": "narrator_f",
+      "instruct": "鼓励地说，稍快",
+      "speed": 1.2,
+      "variant": "cosyvoice3-segmented"
+    },
+    {
+      "id": "praise-mid-1",
+      "tier": "mid",
+      "text": "连对啦，真厉害！",
+      "voice": "heroine",
+      "instruct": "很兴奋地说，偏快",
+      "speed": 1.22
+    },
+    {
+      "id": "praise-mid-2",
+      "tier": "mid",
+      "text": "手感真好，继续！",
+      "voice": "narrator_m",
+      "instruct": "雀跃地说，偏快",
+      "speed": 1.22
+    },
+    {
+      "id": "praise-mid-3",
+      "tier": "mid",
+      "text": "越来越熟练了！",
+      "voice": "hero",
+      "instruct": "惊喜地说，偏快",
+      "speed": 1.25
+    },
+    {
+      "id": "praise-mid-4",
+      "tier": "mid",
+      "text": "节奏很稳哦！",
+      "voice": "narrator_f",
+      "instruct": "俏皮地说，偏快",
+      "speed": 1.2,
+      "variant": "cosyvoice3-segmented"
+    },
+    {
+      "id": "praise-high-1",
+      "tier": "high",
+      "text": "火力全开！",
+      "voice": "hero",
+      "instruct": "激动地欢呼，语速快",
+      "speed": 1.28
+    },
+    {
+      "id": "praise-high-2",
+      "tier": "high",
+      "text": "一路连对，太厉害了！",
+      "voice": "heroine",
+      "instruct": "极度兴奋地欢呼，语速快",
+      "speed": 1.3,
+      "variant": "cosyvoice3-segmented"
+    },
+    {
+      "id": "praise-high-3",
+      "tier": "high",
+      "text": "状态真好！",
+      "voice": "heroine",
+      "instruct": "兴奋地喊出来，语速快",
+      "speed": 1.25
+    },
+    {
+      "id": "praise-high-4",
+      "tier": "high",
+      "text": "根本停不下来！",
+      "voice": "hero",
+      "instruct": "极度兴奋地大喊，语速快",
+      "speed": 1.3,
+      "variant": "cosyvoice3-segmented"
+    },
+    {
+      "id": "praise-top-1",
+      "tier": "top",
+      "text": "满分表现！",
+      "voice": "heroine",
+      "instruct": "极度兴奋地欢呼",
+      "speed": 1.3
+    },
+    {
+      "id": "praise-top-2",
+      "tier": "top",
+      "text": "完美收官！",
+      "voice": "hero",
+      "instruct": "大声欢呼，很激动",
+      "speed": 1.3,
+      "variant": "cosyvoice3-segmented"
+    },
+    {
+      "id": "praise-top-3",
+      "tier": "top",
+      "text": "全部答对，太厉害了！",
+      "voice": "narrator_m",
+      "instruct": "惊喜地喊出来，语速快",
+      "speed": 1.28
+    }
+  ]
+}

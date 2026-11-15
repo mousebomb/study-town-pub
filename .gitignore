@@ -1,0 +1,13 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# 生图原始素材：体积大，不入库
+# 压缩后的成品在 public/assets/，prompt 与 seed 记在 assets-manifest.json
+assets-src/
+
+# 系统与编辑器
+.DS_Store
+*.local

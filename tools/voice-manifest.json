@@ -1,0 +1,167 @@
+{
+  "praise-low-1": {
+    "tier": "low",
+    "text": "答对啦！",
+    "voice": "narrator_f",
+    "instruct": "开心地说，稍快",
+    "speed": 1.15,
+    "jobId": "job_d533e82d7251",
+    "secondsPerChar": 0.162,
+    "file": "public/audio/praise-low-1.mp3"
+  },
+  "praise-low-2": {
+    "tier": "low",
+    "text": "不错哦！",
+    "voice": "hero",
+    "instruct": "带笑地说，稍快",
+    "speed": 1.15,
+    "jobId": "job_d5c9fac4d39a",
+    "secondsPerChar": 0.147,
+    "file": "public/audio/praise-low-2.mp3"
+  },
+  "praise-low-3": {
+    "tier": "low",
+    "text": "算得真准！",
+    "voice": "heroine",
+    "instruct": "轻快地说，稍快",
+    "speed": 1.2,
+    "jobId": "job_874ceb42efff",
+    "secondsPerChar": 0.197,
+    "file": "public/audio/praise-low-3.mp3"
+  },
+  "praise-low-4": {
+    "tier": "low",
+    "text": "这题稳了！",
+    "voice": "narrator_m",
+    "instruct": "赞许地说，稍快",
+    "speed": 1.15,
+    "jobId": "job_c30c41aa34b8",
+    "secondsPerChar": 0.189,
+    "file": "public/audio/praise-low-4.mp3"
+  },
+  "praise-low-5": {
+    "tier": "low",
+    "text": "就是这样！",
+    "voice": "narrator_f",
+    "instruct": "鼓励地说，稍快",
+    "speed": 1.2,
+    "variant": "cosyvoice3-segmented",
+    "jobId": "job_66b9f02560e9",
+    "secondsPerChar": 0.127,
+    "file": "public/audio/praise-low-5.mp3"
+  },
+  "praise-mid-1": {
+    "tier": "mid",
+    "text": "连对啦，真厉害！",
+    "voice": "heroine",
+    "instruct": "很兴奋地说，偏快",
+    "speed": 1.22,
+    "jobId": "job_574d9495212b",
+    "secondsPerChar": 0.196,
+    "file": "public/audio/praise-mid-1.mp3"
+  },
+  "praise-mid-2": {
+    "tier": "mid",
+    "text": "手感真好，继续！",
+    "voice": "narrator_m",
+    "instruct": "雀跃地说，偏快",
+    "speed": 1.22,
+    "jobId": "job_74e2ba6eb43e",
+    "secondsPerChar": 0.2,
+    "file": "public/audio/praise-mid-2.mp3"
+  },
+  "praise-mid-3": {
+    "tier": "mid",
+    "text": "越来越熟练了！",
+    "voice": "hero",
+    "instruct": "惊喜地说，偏快",
+    "speed": 1.25,
+    "jobId": "job_c460c53d601b",
+    "secondsPerChar": 0.172,
+    "file": "public/audio/praise-mid-3.mp3"
+  },
+  "praise-mid-4": {
+    "tier": "mid",
+    "text": "节奏很稳哦！",
+    "voice": "narrator_f",
+    "instruct": "俏皮地说，偏快",
+    "speed": 1.2,
+    "variant": "cosyvoice3-segmented",
+    "jobId": "job_56534cbb6560",
+    "secondsPerChar": 0.2,
+    "file": "public/audio/praise-mid-4.mp3"
+  },
+  "praise-high-1": {
+    "tier": "high",
+    "text": "火力全开！",
+    "voice": "hero",
+    "instruct": "激动地欢呼，语速快",
+    "speed": 1.28,
+    "jobId": "job_9c0041f659ec",
+    "secondsPerChar": 0.184,
+    "file": "public/audio/praise-high-1.mp3"
+  },
+  "praise-high-2": {
+    "tier": "high",
+    "text": "一路连对，太厉害了！",
+    "voice": "heroine",
+    "instruct": "极度兴奋地欢呼，语速快",
+    "speed": 1.3,
+    "variant": "cosyvoice3-segmented",
+    "jobId": "job_951548e6459f",
+    "secondsPerChar": 0.178,
+    "file": "public/audio/praise-high-2.mp3"
+  },
+  "praise-high-3": {
+    "tier": "high",
+    "text": "状态真好！",
+    "voice": "heroine",
+    "instruct": "兴奋地喊出来，语速快",
+    "speed": 1.25,
+    "jobId": "job_5d9f6d58b1f5",
+    "secondsPerChar": 0.186,
+    "file": "public/audio/praise-high-3.mp3"
+  },
+  "praise-high-4": {
+    "tier": "high",
+    "text": "根本停不下来！",
+    "voice": "hero",
+    "instruct": "极度兴奋地大喊，语速快",
+    "speed": 1.3,
+    "variant": "cosyvoice3-segmented",
+    "jobId": "job_b260f956b572",
+    "secondsPerChar": 0.161,
+    "file": "public/audio/praise-high-4.mp3"
+  },
+  "praise-top-1": {
+    "tier": "top",
+    "text": "满分表现！",
+    "voice": "heroine",
+    "instruct": "极度兴奋地欢呼",
+    "speed": 1.3,
+    "jobId": "job_e3321fe2119a",
+    "secondsPerChar": 0.202,
+    "file": "public/audio/praise-top-1.mp3"
+  },
+  "praise-top-2": {
+    "tier": "top",
+    "text": "完美收官！",
+    "voice": "hero",
+    "instruct": "大声欢呼，很激动",
+    "speed": 1.3,
+    "variant": "cosyvoice3-segmented",
+    "jobId": "job_afbd4e18054f",
+    "secondsPerChar": 0.228,
+    "file": "public/audio/praise-top-2.mp3"
+  },
+  "praise-top-3": {
+    "tier": "top",
+    "text": "全部答对，太厉害了！",
+    "voice": "narrator_m",
+    "instruct": "惊喜地喊出来，语速快",
+    "speed": 1.28,
+    "jobId": "job_120088dc0304",
+    "secondsPerChar": 0.161,
+    "file": "public/audio/praise-top-3.mp3"
+  }
+}

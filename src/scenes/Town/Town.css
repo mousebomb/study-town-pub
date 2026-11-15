@@ -1,0 +1,638 @@
+/* ===== Town 主场景：环形棋盘 + 中央小镇 ===== */
+
+.screen.town {
+  gap: 8px;
+}
+
+.town-topbar {
+  gap: 8px;
+}
+
+/* 等级 + 经验条 */
+.town-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+.town-level__tag {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--green-deep);
+  white-space: nowrap;
+}
+
+.town-level__bar {
+  width: clamp(52px, 12vw, 120px);
+  height: 8px;
+  border-radius: 999px;
+  background: #efe6d5;
+  overflow: hidden;
+}
+
+.town-level__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a8d488, var(--green));
+  transition: width 0.3s ease;
+}
+
+.town-level__exp {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.town-name {
+  max-width: 34vw;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ===== 棋盘 ===== */
+.town-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.town-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+  width: min(100%, calc(100dvh - 140px), 660px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+  border: 6px solid #f6ead4;
+  border-radius: 26px;
+  background: linear-gradient(165deg, #f9efdc, #f1e4c9);
+  box-shadow: var(--shadow);
+}
+
+/* 格子：小木牌质感 */
+.town-cell {
+  --cell-tint: rgba(238, 177, 46, 0.22);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(140, 112, 70, 0.18);
+  border-radius: 13px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--cell-tint), transparent 72%),
+    linear-gradient(180deg, #fffdf8, #f8efe0);
+  box-shadow:
+    0 2px 3px rgba(120, 96, 60, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition:
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.town-cell__icon {
+  font-size: clamp(15px, 6cqw, 34px);
+  line-height: 1.05;
+  filter: drop-shadow(0 1px 1px rgba(120, 96, 60, 0.18));
+}
+
+.town-cell__name {
+  max-width: 100%;
+  overflow: hidden;
+  color: #6b5c47;
+  font-size: clamp(8px, 2.6cqw, 14px);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 各类格子的底色 */
+.town-cell--start {
+  --cell-tint: rgba(143, 188, 109, 0.35);
+}
+.town-cell--quiz {
+  --cell-tint: rgba(122, 167, 217, 0.32);
+}
+.town-cell--shop {
+  --cell-tint: rgba(242, 164, 184, 0.34);
+}
+.town-cell--chance {
+  --cell-tint: rgba(155, 138, 201, 0.3);
+}
+.town-cell--chest {
+  --cell-tint: rgba(238, 177, 46, 0.38);
+}
+.town-cell--rest {
+  --cell-tint: rgba(143, 188, 109, 0.3);
+}
+.town-cell--pet {
+  --cell-tint: rgba(244, 190, 140, 0.36);
+}
+
+/* 等级没到：置灰加锁 */
+.town-cell--locked {
+  filter: grayscale(0.5);
+  opacity: 0.7;
+}
+
+.town-cell__lock {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: clamp(8px, 2.6cqw, 13px);
+  line-height: 1;
+}
+
+/* 玩家当前所在格 */
+.town-cell--here {
+  border-color: var(--gold);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 209, 102, 0.5), transparent 75%),
+    linear-gradient(180deg, #fffdf8, #fdf3dd);
+  box-shadow:
+    0 0 0 2px rgba(238, 177, 46, 0.45),
+    var(--shadow-sm);
+}
+
+/* ===== 中央小镇插画 ===== */
+.town-center {
+  position: relative;
+  grid-row: 2 / 6;
+  grid-column: 2 / 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid #dfeacd;
+  border-radius: 20px;
+  background:
+    radial-gradient(55% 34% at 76% 14%, rgba(255, 236, 173, 0.9), rgba(255, 236, 173, 0) 70%),
+    linear-gradient(180deg, #d7ecf8 0%, #eaf5e4 42%, #d8ecc0 100%);
+  box-shadow: inset 0 2px 12px rgba(90, 120, 70, 0.1);
+}
+
+/* 两层草坡 */
+.town-center::before {
+  content: '';
+  position: absolute;
+  inset: auto -12% -22% -12%;
+  z-index: 0;
+  height: 70%;
+  border-radius: 48% 48% 0 0;
+  background: linear-gradient(180deg, #bfe09b, #96c273);
+  box-shadow: inset 0 6px 14px rgba(111, 157, 79, 0.18);
+}
+
+.town-center::after {
+  content: '';
+  position: absolute;
+  inset: auto 30% -16% -30%;
+  z-index: 0;
+  height: 55%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, #cbe6a8, #a8d186);
+  opacity: 0.85;
+}
+
+.town-sun {
+  position: absolute;
+  top: 6%;
+  right: 9%;
+  font-size: clamp(16px, 9cqw, 46px);
+  filter: drop-shadow(0 0 10px rgba(255, 214, 102, 0.7));
+}
+
+.town-cloud {
+  position: absolute;
+  font-size: clamp(10px, 5cqw, 26px);
+  opacity: 0.85;
+}
+
+.town-cloud--a {
+  top: 8%;
+  left: 12%;
+}
+
+.town-cloud--b {
+  top: 22%;
+  left: 44%;
+  font-size: clamp(8px, 3.6cqw, 19px);
+  opacity: 0.7;
+}
+
+.town-house {
+  position: absolute;
+  left: 8%;
+  bottom: 29%;
+  font-size: clamp(18px, 10cqw, 50px);
+}
+
+.town-tree {
+  position: absolute;
+}
+
+.town-tree--a {
+  right: 8%;
+  bottom: 30%;
+  font-size: clamp(16px, 9cqw, 44px);
+}
+
+.town-tree--b {
+  left: 30%;
+  bottom: 44%;
+  font-size: clamp(11px, 6cqw, 28px);
+}
+
+.town-flower {
+  position: absolute;
+  right: 32%;
+  bottom: 44%;
+  font-size: clamp(9px, 4cqw, 20px);
+}
+
+/* 骰子 / 掷骰面板 */
+.town-center__panel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: min(100%, 230px);
+  padding: 9px 12px 10px;
+  border: 1px solid rgba(226, 209, 180, 0.9);
+  border-radius: 16px;
+  background: rgba(255, 253, 248, 0.82);
+  backdrop-filter: blur(3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.town-die {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4px;
+  width: clamp(34px, 11cqw, 58px);
+  aspect-ratio: 1;
+  padding: 6px;
+  border: 1px solid #e2d3b6;
+  border-radius: 22%;
+  background: linear-gradient(160deg, #fffdf8, #f4e9d6);
+  box-shadow:
+    var(--shadow-sm),
+    inset 0 1px 0 #fff;
+}
+
+.town-die__pip {
+  border-radius: 50%;
+  background: transparent;
+}
+
+.town-die__pip.is-on {
+  width: 84%;
+  aspect-ratio: 1;
+  place-self: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6b5a44, var(--ink));
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.town-die--rolling {
+  animation: town-dice-shake 0.28s linear infinite;
+}
+
+@keyframes town-dice-shake {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-8deg) scale(1.04);
+  }
+  50% {
+    transform: rotate(6deg) scale(1);
+  }
+  75% {
+    transform: rotate(-4deg) scale(1.02);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.btn.town-roll {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-size: clamp(12px, 3.2cqw, 15px);
+}
+
+.town-skip {
+  width: 100%;
+}
+
+.town-hint {
+  color: var(--muted);
+  font-size: clamp(9px, 2.3cqw, 12px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* 玩家小人：绝对定位盖在格子上，按格位平滑移动 */
+.town-walker {
+  position: absolute;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: clamp(20px, 5.2cqw, 32px);
+  aspect-ratio: 1;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: #fffdf8;
+  box-shadow: 0 3px 7px rgba(120, 96, 60, 0.3);
+  font-size: clamp(11px, 3.4cqw, 20px);
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.2s ease,
+    top 0.2s ease;
+  pointer-events: none;
+}
+
+.town-walker--fast {
+  transition:
+    left 0.04s linear,
+    top 0.04s linear;
+}
+
+/* ===== 底部工具条 ===== */
+.town-tools {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn.town-tool {
+  flex: 1 1 0;
+  max-width: 150px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.town-tool span {
+  font-size: 1.2em;
+}
+
+/* ===== 设置 / 欢迎弹窗 ===== */
+.town-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.town-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.town-setting b {
+  font-size: 15px;
+}
+
+/* 需要占满整行的设置项（如推送地址输入）改成竖排 */
+.town-setting--stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.town-setting__input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.town-setting__input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.town-setting__desc {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.town-switch {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #e9e1d3;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.town-switch span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: left 0.18s ease;
+}
+
+.town-switch.is-on {
+  border-color: var(--green-deep);
+  background: var(--green);
+}
+
+.town-switch.is-on span {
+  left: 22px;
+}
+
+.btn.town-danger {
+  border-color: #e8b3ad;
+  color: #b5473f;
+}
+
+.town-close {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.town-intro__lead {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.town-intro__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.town-intro__list li {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fdf7ea;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ===== 容器查询：棋盘小的时候收起装饰 ===== */
+@container (max-width: 430px) {
+  .town-tree--b,
+  .town-flower {
+    display: none;
+  }
+  .town-house {
+    bottom: 32%;
+    font-size: clamp(14px, 8cqw, 30px);
+  }
+}
+
+@container (max-width: 300px) {
+  .town-cloud--b,
+  .town-tree--a {
+    display: none;
+  }
+  .town-center__panel {
+    width: 100%;
+    padding: 6px 8px;
+  }
+}
+
+/* ===== 窄屏 / 矮屏适配 ===== */
+@media (max-width: 720px) {
+  .town-board {
+    width: min(100%, calc(100dvh - 140px), 660px);
+    gap: 4px;
+    border-width: 4px;
+    border-radius: 20px;
+  }
+  .town-name {
+    display: none;
+  }
+  .town-level__exp {
+    display: none;
+  }
+  .town-level__bar {
+    width: 56px;
+  }
+  .town-cell {
+    border-radius: 10px;
+  }
+  .btn.town-tool {
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 560px) {
+  .town-center__panel {
+    gap: 4px;
+    padding: 6px 10px;
+  }
+  .town-hint {
+    display: none;
+  }
+}
+
+/* ---------- 生图素材 ---------- */
+/* 格子里的建筑/图标插画 */
+.town-cell__art {
+  width: auto;
+  height: clamp(22px, 8.4cqw, 48px);
+  max-width: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(120, 96, 60, 0.16));
+  pointer-events: none;
+}
+
+/* 中央小镇全景 */
+.town-center__art {
+  position: absolute;
+  left: 0;
+  /* 原图天空占比太大，往上裁掉一块，让房子和河谷更显眼 */
+  top: -22%;
+  width: 100%;
+  height: 124%;
+  object-fit: cover;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* 小人是当前套装的脸：放大 4 倍只留头部，位置按立绘比例算好 */
+.town-walker__face {
+  position: absolute;
+  left: -83%;
+  top: 14%;
+  width: auto;
+  height: 400%;
+  max-width: none;
+}
+
+/* 草地纹理：只铺在格子缝隙间，加深一点层次 */
+.town-board__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* 格子上的锁也是角标，固定小尺寸 */
+.town-cell__lock .icon-img {
+  width: 13px;
+  height: 13px;
+}

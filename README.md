@@ -1,0 +1,123 @@
+# 知识小镇
+
+给小学生玩的养成系小镇棋盘游戏，题库是小学四年级上册数学。
+
+掷骰子走格子 → 答数学题赚金币 → 商店买衣服 / 宠物用品 / 家具 → 在试衣间和房间里看到自己的积累。
+
+- 在线试玩：<https://mousebomb.github.io/study-town-pub/>
+- 美术与生图管线：[`docs/art.md`](./docs/art.md)
+- 许可：[AGPL-3.0](./LICENSE)
+
+## 技术栈
+
+```
+TypeScript + Vite + React 19
+```
+
+除此之外没有任何运行时依赖。不用路由库、状态库、UI 库、动画库。
+
+## 本地开发
+
+```bash
+npm install
+npm run dev          # http://localhost:5173/study-town-pub/
+npm run build        # 产物在 dist/
+npm run preview      # 按构建产物预览，路径与线上一致
+npm run typecheck    # 类型检查
+npm run test:gen     # 题库生成器批量校验（默认每个生成器 500 轮）
+```
+
+## 目录结构
+
+```
+src/
+├── game/            通用引擎：棋盘、骰子、经济、存档、宠物、房间
+│   ├── types.ts       所有核心类型
+│   ├── save.ts        localStorage 存档 + 导出导入
+│   ├── state.tsx      useReducer + Context + 防抖存档
+│   ├── board.ts       20 格棋盘
+│   ├── economy.ts     全部金币数值
+│   ├── items.ts       商品目录
+│   ├── pet.ts         宠物状态衰减与效果
+│   ├── room.ts        房间摆放规则
+│   ├── audio.ts       鼓励语音
+│   └── push.ts        答题结算推送到飞书（可选）
+├── content/         四年级题库（换学年时整体替换这一层）
+│   ├── types.ts       ContentPack / Generator 接口
+│   ├── index.ts       内容包汇总 + 出题
+│   └── grade4a/       5 个单元，共 27 个生成器
+└── scenes/          Town / Quiz / Shop / Wardrobe / Pet / Room / Mistakes
+```
+
+**引擎不认识任何具体题目**，只认 `src/content/types.ts` 里的接口。换掉内容层，引擎原样复用。
+
+## 关键约定
+
+- 所有金币数值集中在 `src/game/economy.ts`，不散落到场景里
+- 商品定义在 `src/game/items.ts`，存档只存物品 id，不存物品详情
+- 存档键 `studyTown.save.v1`，写盘有 500ms 防抖；改结构时必须同步 `save.ts` 的 `sanitize()`
+- 题目全部由生成器现场产出，不是固定题库
+- 场景各自带一个 CSS 文件，类名加场景前缀，避免互相污染
+
+## 题库
+
+每个生成器返回完整的 `Question`（`html` / `inputType` / `answer` / `explain` / `unitId` / `tag`）。选择题必须恰好一个正确答案且选项不重复。
+
+```bash
+npm run test:gen     # 每个生成器 500 轮，字段完整 / 答案非空 / 选择题唯一解
+```
+
+## 成绩推送（可选）
+
+答题结算时可以推一条纯文本消息到飞书群，购买不推。
+
+在游戏里打开 **设置 → 成绩推送**，填入飞书群机器人的 webhook 保存即可。地址存在当前浏览器的 `localStorage`（`studyTown.push.v1`），**不会上传到任何服务器**；清空输入框即关闭。换设备或换浏览器需要重新填。
+
+> 飞书机器人地址本身就是一把钥匙，别把填了地址的设备借给别人，也别把构建产物连同地址一起发布。
+
+推送内容长这样：
+
+```
+【知识小镇 · 练习】大数城堡 通关！
+结果：答对 6/6，三星 ⭐⭐⭐
+获得：金币 +45（当前 320）
+错题：无
+```
+
+标题固定带「练习」两个字的，方便飞书机器人的自定义关键词校验通过。
+
+## 美术
+
+素材由 mbai-platform（局域网 `192.168.50.8:8000`）生成，管线与 prompt 见 [docs/art.md](./docs/art.md)。
+
+- 角色：9 套整身立绘（校服 + 8 套换装），`public/assets/outfit/*.webp`
+- 地图：建筑、地面、点缀、中央小镇全景，`public/assets/map/*.webp`
+- 宠物：猫 / 狗各一张，`public/assets/pet/*.webp`
+- UI：金币、星星、骰子、宝箱、锁，`public/assets/ui/*.webp`
+- 家具和宠物用品暂时还是 emoji，没有生图
+
+原始 PNG 在 `assets-src/`（已 gitignore），每张图的 prompt / seed / jobId 记在 `assets-manifest.json`，可原样重生成。没有搭 mbai-platform 也能玩，只是跑不了 `npm run gen`。
+
+## 语音
+
+鼓励语音由 `tools/gen-voice.mjs` 调 mbai-platform 的 `cosyvoice2-instruct` 生成（带情绪指令，音色在男女声之间轮换）。
+
+```bash
+node tools/gen-voice.mjs --list          # 看清单
+node tools/gen-voice.mjs                 # 全部重新生成
+node tools/gen-voice.mjs --tier high     # 只重生成某一档
+```
+
+台词与情绪写在 `tools/prompts/voice.json`，产物已入库（`public/audio/*.mp3`），不重新生成也能直接用。
+
+## 部署
+
+推到 `main` 后 GitHub Actions（`.github/workflows/deploy.yml`）自动构建并发布到 GitHub Pages。
+
+首次启用：仓库 **Settings → Pages → Source** 选 **GitHub Actions**。
+
+`vite.config.ts` 的 `base` 默认是 `/study-town-pub/`，CI 里由 Pages 的 `base_path` 注入 `VITE_BASE` 覆盖，所以改仓库名不用改代码。部署到自己的域名或子目录时，构建前设对应的 `VITE_BASE` 即可。
+
+## 许可
+
+[AGPL-3.0](./LICENSE)。可以自由使用、修改、分发；如果你把它改造成网络服务提供给他人使用，需要公开改动后的源码。

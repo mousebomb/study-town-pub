@@ -1,0 +1,532 @@
+/* ===== 宠物屋 ===== */
+.pet-title {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+}
+
+.pet-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+/* ---------- 宠物形象 ---------- */
+.pet-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pet-stage__scene {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #fff6e2 0%, transparent 62%),
+    radial-gradient(58% 48% at 84% 16%, #ffe9c9 0%, transparent 70%),
+    linear-gradient(180deg, #fdf3e3 0%, #f8e9d5 58%, #efe0cd 100%);
+}
+
+/* 背景里的小窗户，给画面一点光 */
+.pet-stage__window {
+  position: absolute;
+  top: 12%;
+  left: 12%;
+  width: 20%;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  /* 窗格十字线 + 天空/草地两段底色 */
+  background-image:
+    linear-gradient(0deg, transparent calc(50% - 1px), rgba(255, 255, 255, 0.9) calc(50% - 1px), rgba(255, 255, 255, 0.9) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(255, 255, 255, 0.9) calc(50% - 1px), rgba(255, 255, 255, 0.9) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(180deg, #cfe8ff 0%, #eaf6ff 64%, #d9edc8 64%);
+  box-shadow:
+    inset 0 0 0 6px #fffaf0,
+    var(--shadow-sm);
+  opacity: 0.9;
+}
+
+/* 脚下的小毯子 */
+.pet-stage__rug {
+  position: absolute;
+  bottom: 9%;
+  width: 58%;
+  height: 15%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(242, 164, 184, 0.58), rgba(242, 164, 184, 0.16) 72%, transparent);
+}
+
+.pet-avatar {
+  position: relative;
+  z-index: 1;
+  width: clamp(150px, 34vh, 280px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 36%, #fffdf7 0%, #fff3df 58%, #f6e0c4 100%);
+  box-shadow:
+    inset 0 -8px 18px rgba(201, 162, 122, 0.18),
+    var(--shadow);
+  animation: pet-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes pet-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.015);
+  }
+}
+
+.pet-avatar__emoji {
+  font-size: clamp(76px, 17vh, 140px);
+  line-height: 1;
+  filter: drop-shadow(0 6px 8px rgba(120, 96, 60, 0.18));
+}
+
+/* 装扮角标 */
+.pet-avatar__badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 6vh, 46px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  font-size: clamp(18px, 3.2vh, 24px);
+}
+
+.pet-avatar__badge--outfit {
+  left: 1%;
+  bottom: 8%;
+}
+
+.pet-avatar__badge--accessory {
+  right: 1%;
+  top: 8%;
+}
+
+/* 角标里的物品图：贴着圆形内壁，加载失败会露出底下的 emoji */
+.pet-avatar__badge img {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  object-fit: contain;
+}
+
+.pet-stage__info {
+  flex: none;
+  padding: 12px 18px 14px;
+  border-top: 1px dashed var(--line);
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.92), var(--paper));
+}
+
+.pet-stage__line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pet-stage__name {
+  font-size: 22px;
+}
+
+.pet-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a6a3f;
+  background: #fdf0d8;
+  border: 1px solid #f0dcbb;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.pet-stage__mood {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- 右侧面板 ---------- */
+.pet-side {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+}
+
+.pet-card {
+  flex: none;
+  padding: 12px 14px;
+}
+
+.pet-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pet-card__head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.pet-card__count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 状态条 */
+.pet-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.pet-stat {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+}
+
+.pet-stat__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.pet-stat__track {
+  height: 10px;
+  border-radius: 999px;
+  background: #f2e7d6;
+  overflow: hidden;
+}
+
+.pet-stat__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.pet-stat--hunger .pet-stat__fill {
+  background: linear-gradient(90deg, #f6b26b, #ee8f4a);
+}
+
+.pet-stat--mood .pet-stat__fill {
+  background: linear-gradient(90deg, #ffd166, #eeb12e);
+}
+
+.pet-stat--love .pet-stat__fill {
+  background: linear-gradient(90deg, #f6a7c1, #e98aa0);
+}
+
+.pet-stat__num {
+  font-size: 13px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 食物 / 装扮列表 */
+.pet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: 6px;
+}
+
+.pet-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffdf8;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.pet-item:hover {
+  transform: translateY(-1px);
+  border-color: #e2cfa8;
+  box-shadow: var(--shadow-sm);
+}
+
+.pet-item:active {
+  transform: translateY(1px);
+}
+
+.pet-item__icon {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 20px;
+}
+
+/* 生图素材占满小方块，四周留 2px 不贴边 */
+.pet-item__icon img {
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  object-fit: contain;
+}
+
+.pet-item__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pet-item__text b {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pet-item__text small {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pet-item--wear.is-on {
+  border-color: #e8b944;
+  background: linear-gradient(180deg, #fff8e6, #fdf0cf);
+  box-shadow: inset 0 0 0 1px #f0d494;
+}
+
+.pet-item__state {
+  flex: none;
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.pet-item--wear.is-on .pet-item__state {
+  color: var(--gold-deep);
+}
+
+.pet-empty {
+  margin: 2px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* 底部操作条 */
+.pet-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pet-foot__tip {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- 领养引导 ---------- */
+.pet-adopt {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 22px;
+  text-align: center;
+  overflow-y: auto;
+}
+
+.pet-adopt__paw {
+  font-size: 34px;
+}
+
+.pet-adopt__paw .icon-img {
+  width: 34px;
+  height: 34px;
+  vertical-align: 0;
+}
+
+.pet-adopt__head h2 {
+  margin: 6px 0;
+  font-size: 24px;
+}
+
+.pet-adopt__head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.pet-adopt__list {
+  width: min(620px, 100%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pet-adopt__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.pet-adopt__card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.pet-adopt__figure {
+  position: relative;
+  overflow: hidden;
+  width: 128px;
+  height: 128px;
+  margin-bottom: 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 -10px 20px rgba(255, 255, 255, 0.55);
+}
+
+.pet-adopt__emoji {
+  font-size: 64px;
+  line-height: 1;
+  filter: drop-shadow(0 5px 6px rgba(120, 96, 60, 0.16));
+}
+
+.pet-adopt__name {
+  font-size: 18px;
+}
+
+.pet-adopt__desc {
+  min-height: 34px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pet-adopt__price {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-deep);
+}
+
+.pet-adopt__btn {
+  margin-top: 6px;
+  pointer-events: none;
+}
+
+.pet-adopt__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- 窄屏 / 矮屏 ---------- */
+@media (max-width: 720px) {
+  .pet-body {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .pet-side {
+    overflow: visible;
+  }
+
+  .pet-stage__scene {
+    min-height: 240px;
+  }
+
+  .pet-adopt__list {
+    grid-template-columns: 1fr;
+  }
+
+  .pet-adopt__figure {
+    width: 104px;
+    height: 104px;
+  }
+
+  .pet-adopt__emoji {
+    font-size: 52px;
+  }
+
+  .pet-foot {
+    flex-wrap: wrap;
+  }
+}
+
+/* 食物数量角标 */
+.pet-item__num {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* 生图素材：宠物立绘 */
+.pet-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(150, 120, 80, 0.2));
+}
+
+/* 领养卡上的宠物立绘，盖在 emoji 之上；加载失败就自己隐藏 */
+.pet-adopt__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}

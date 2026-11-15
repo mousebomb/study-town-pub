@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!--
+      站点部署在子目录（GitHub Pages 项目页）下，图标一律用相对路径，
+      否则浏览器会一路往上找到根域再 404。
+      源图是 assets-src/icon.png（mbai-platform 生成），改完跑 node tools/render-icon.mjs 重出位图。
+    -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#D3E9FA" />
+
+    <title>知识小镇</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

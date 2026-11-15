@@ -1,0 +1,81 @@
+[
+  {
+    "slug": "ui/coin",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 128,
+    "params": {
+      "prompt": "一枚金色圆形游戏金币，表面有星星浮雕，扁平加轻微立体感，纯白背景，居中",
+      "negative_prompt": "文字, 数字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 7001
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "ui/star",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 128,
+    "params": {
+      "prompt": "一颗圆润的五角星，暖金黄色，边缘柔和发光，纯白背景，居中",
+      "negative_prompt": "文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 7002
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "ui/dice",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "outWidth": 128,
+    "params": {
+      "prompt": "一颗白色圆角骰子，2.5D 斜俯视，纯白背景。可见三个面，点数各不相同：顶面只有 1 个黑点（在正中），左面只有 2 个黑点（对角排列），右面只有 3 个黑点（斜线排列）。三个面加起来一共 6 个黑点，不要更多。",
+      "negative_prompt": "多个面出现相同点数, 4 点, 5 点, 6 点, 多余的黑点, 两个面都是 5 点, 文字, 阴影投射到背景",
+      "width": 768,
+      "height": 768,
+      "steps": 10,
+      "seed": 7104
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "ui/chest",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 128,
+    "params": {
+      "prompt": "一个木质宝箱，棕色木板，金色锁扣，箱盖微微打开透出暖光，2.5D 视角，纯白背景",
+      "negative_prompt": "文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 7004
+    },
+    "matting": true
+  },
+  {
+    "slug": "ui/lock",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 96,
+    "params": {
+      "prompt": "一把小巧的铜色挂锁，闭合状态，圆润造型，2.5D 视角，纯白背景",
+      "negative_prompt": "文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 7005
+    },
+    "matting": true,
+    "trim": true
+  }
+]

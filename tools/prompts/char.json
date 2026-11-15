@@ -1,0 +1,485 @@
+[
+  {
+    "slug": "char/base",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "outWidth": 640,
+    "charRef": true,
+    "keepRaw": true,
+    "params": {
+      "prompt": "穿白色短袖衬衫和藏青百褶裙校服，正面站姿，双手自然下垂，**全身立绘，从头到脚完整入画，双脚和鞋子都在画面内**，人物占画面高度约 85%，四周留白，纯白背景，左右对称",
+      "negative_prompt": "半身, 特写, 裁切, 膝盖以上, 多余手指, 畸形手, 侧脸, 背面, 文字, 水印, 阴影投射到背景",
+      "width": 832,
+      "height": 1248,
+      "steps": 10,
+      "cfg": 1.0,
+      "seed": 5001
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/school",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "保持人物完全不变，衣服确认为白色短袖衬衫配藏青百褶裙校服，领口工整，其他部位不要改动",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5002
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/pink",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "只把身上的校服换成浅粉色连衣裙，圆领，裙摆到膝盖上方。脸、发型、姿势、手臂位置、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5003
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/sailor",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "只把身上的校服换成蓝色水手服，白色领子带两条深蓝飘带，下装是藏青百褶裙。脸、发型、姿势、手臂位置、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5004
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/star",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【必须严格保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色、发型和发色完全不变，只替换衣服】只把身上的校服换成深紫色星空长裙，裙摆上有细小的金色星星点缀，长袖，裙长到小腿。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5106
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/princess",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【必须严格保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色、发型和发色完全不变，只替换衣服】只把身上的校服换成浅粉色公主礼服，泡泡袖，一层层薄纱裙摆，裙长到小腿。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5107
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/jeans",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "只把身上的校服换成浅蓝色牛仔背带裙，里面是白色短袖 T 恤，背带上有两颗金属扣。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5008
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/hoodie",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【必须严格保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色、发型和发色完全不变，只替换衣服】只把身上的校服换成浅黄色连帽卫衣配深蓝短裤，卫衣帽子自然垂在背后。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5109
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/kimono",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【必须严格保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色、发型和发色完全不变，只替换衣服】只把身上的校服换成樱粉色的日式浴衣，宽腰带系在腰间，袖口宽大，裙长到小腿。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5110
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/gown",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【必须严格保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色、发型和发色完全不变，只替换衣服】只把身上的校服换成浅蓝色长袖晚礼服，方领，收腰，裙摆自然垂到脚踝，领口有一圈细银色滚边。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5111
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/berry",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色双马尾，发梢微卷，两边各扎一个红色草莓发圈；把身上的校服换成浅粉色草莓图案背带裤，里面是白色短袖 T 恤，背带上有两颗草莓扣。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5201
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/sport",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色高马尾，用蓝色发圈扎在头顶偏后，发尾自然垂到肩膀；把身上的校服换成浅蓝色运动套装，外套两侧有白色竖条纹，拉链拉到胸口，下装是同色运动长裤。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5202
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/preppy",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色齐刘海波波头，发尾刚好到下巴；把身上的校服换成藏青色学院风西装外套，里面是白衬衫和酒红色领结，下装是灰红格纹百褶裙。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5203
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/floral",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色双麻花辫，辫子垂在胸前，用浅绿色小发绳扎紧；把身上的校服换成米白色田园碎花连衣裙，裙子外面套一件浅绿色薄开衫，裙摆到膝盖下方。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5204
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/knit",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色半扎发，头顶扎一个小丸子，别着红色蝴蝶结，其余头发自然披在肩上；把身上的校服换成米白色麻花针织连衣裙，高领，袖子略长盖住手腕，脖子上围着一条红色围巾。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5205
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/hanfu",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色丸子头，头顶扎一个圆发髻，系着浅青色发带，两侧留几缕碎发；把身上的校服换成浅青色汉服襦裙，交领右衽，宽袖，腰间系着浅蓝色长腰带，裙摆垂到脚踝。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5206
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/mori",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色长直发，头发自然垂到腰下，两侧别着两朵很小的白色雏菊发饰；把身上的校服换成鼠尾草绿色森系长裙，棉麻质感，领口是简单的圆领，裙摆有几层褶皱，到脚踝。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5207
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/starry",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色侧马尾，用淡紫色发圈扎在右耳后方，马尾自然垂到肩膀；把身上的校服换成淡紫色连帽卫衣裙，裙摆和袖口印着小小的金色星星，帽子垂在背后，裙长到膝盖。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5208
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/concert",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色大波浪卷发，发尾微卷披在肩上，头上戴一个细珍珠发箍；把身上的校服换成深蓝色丝绒演出长裙，无袖，收腰，裙摆自然垂到脚踝，腰间有一圈细银色亮片。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5209
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/moon",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色齐刘海长发，头发垂到胸口，右侧别着一支弯月形状的银色发簪；把身上的校服换成银蓝色浴衣，上面印着白色月亮和云纹，宽腰带是深蓝色的，袖口宽大，裙长到小腿。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5210
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/lolita-red",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色双螺旋卷发，两侧卷发垂到肩膀，各系一个酒红色蝴蝶结；把身上的校服换成欧式古典洛丽塔连衣裙，酒红色裙身，白色蕾丝领口和袖口，外面系白色荷叶边围裙，裙摆蓬松到膝盖下方。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5301
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/lolita-blue",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色编发皇冠，头发在头顶盘成一圈麻花辫，两侧留少量碎发，系浅蓝色缎带；把身上的校服换成欧式古典洛丽塔连衣裙，雾蓝色裙身，白色蕾丝围裙，泡泡袖，裙摆有一圈小花边，长度到膝盖下方。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5302
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/lolita-black",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色低双马尾，发尾微卷，头顶戴一条黑色蕾丝发带，系黑色蝴蝶结；把身上的校服换成欧式哥特洛丽塔连衣裙，黑色裙身，白色蕾丝领口和袖口，胸前有一枚银色小胸针，裙摆蓬松，裙边绣着一只小黑猫，长度到膝盖下方。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 猫耳, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5303
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/lolita-rose",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色半扎卷发，头顶别着一朵深粉色小玫瑰发饰，卷发自然披在肩上；把身上的校服换成欧式复古茶会连衣裙，玫瑰粉色，方领，白色蕾丝领边，袖子到手肘，裙摆有两层薄纱，长度到小腿。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5304
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/lolita-snow",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色长直发，头发垂到胸口，头顶戴一条白色蕾丝发带；把身上的校服换成欧式冬季洛丽塔连衣裙，冰白色裙身配浅蓝色内衬，肩上披一件白色短披肩，领口和裙摆有毛绒边，裙长到小腿。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5305
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/lolita-wisteria",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色侧编发，一条麻花辫垂在右肩前，辫子上别着几朵浅紫色小花；把身上的校服换成欧式洛丽塔连衣裙，浅紫藤色裙身，白色蕾丝围裙，泡泡袖，裙摆有一圈淡紫色缎带，长度到膝盖下方。姿势、手臂位置、鞋子、背景完全不变",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5306
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/mamian-red",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色高髻，用红色发带扎起，插一支金色小发簪，两侧留少量碎发；把身上的校服换成中国传统明制汉服，白色立领短袄配正红色马面裙，裙身前后的裙门平整，两侧是整齐的褶子，裙门上有金色织金花纹，裙长到脚踝。这是中国传统马面裙，不是和服，也不是百褶裙。姿势、手臂位置、背景完全不变，鞋子换成黑色布面绣花鞋",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 现代校服, 运动服, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5307
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/mamian-blue",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色低盘发，用银色小簪固定，两侧留几缕碎发；把身上的校服换成中国传统明制汉服，浅蓝色立领短袄配黛蓝色马面裙，裙门平整，两侧打褶，裙门上有银色暗纹，裙长到脚踝。这是中国传统马面裙，不是和服，也不是百褶裙。姿势、手臂位置、背景完全不变，鞋子换成深蓝色布面绣花鞋",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 现代校服, 运动服, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5308
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/ruqun-peach",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色双环髻，两个小发髻在头顶两侧，系桃花色发带，插一支桃花小发簪；把身上的校服换成中国传统唐制齐胸襦裙，淡粉色上衣，裙头束在胸口上方，裙摆垂到脚踝，肩上披一条浅杏色薄披帛。这是中国传统襦裙，不是和服，也不是韩服。姿势、手臂位置、背景完全不变，鞋子换成粉色布面绣花鞋",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 现代校服, 运动服, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5309
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/aoqun-moon",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色低盘发，插一支白玉小簪，额前留一点碎发；把身上的校服换成中国传统明制袄裙，月白色交领右衽长袄，袖口宽大，下配浅蓝色马面裙，裙门平整，两侧打褶，裙长到脚踝。这是中国传统袄裙，不是和服，也不是韩服。姿势、手臂位置、背景完全不变，鞋子换成月白色布面绣花鞋",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 现代校服, 运动服, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5310
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/qipao-bamboo",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色低盘发，别一枚珍珠发夹，两侧留少量碎发；把身上的校服换成中国传统长款旗袍，墨绿色，立领，斜襟盘扣，短袖，裙身印着淡墨竹叶，裙摆垂到脚踝。裙摆两侧完全闭合，没有任何开衩，裙身是一整片直到脚踝，版型端庄。这是中国传统旗袍，不是和服。姿势、手臂位置、背景完全不变，鞋子换成墨绿色布面绣花鞋",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 开衩, 高开衩, 露腿, 现代校服, 运动服, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5311
+    },
+    "matting": true
+  },
+  {
+    "slug": "outfit/beizi-apricot",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "outWidth": 640,
+    "refImage": "assets-src/char/base.raw.png",
+    "params": {
+      "prompt": "【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色半扎发，用一支木簪固定，头发自然披在背后；把身上的校服换成中国传统宋制褙子，杏色对襟长褙子，直领，衣摆垂到小腿，里面是白色抹胸和米白色长裙，整体清雅。这是中国传统褙子，不是和服，也不是韩服。姿势、手臂位置、背景完全不变，鞋子换成杏色布面绣花鞋",
+      "negative_prompt": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 现代校服, 运动服, 文字, 水印",
+      "steps": 4,
+      "cfg": 1.0,
+      "seed": 5312
+    },
+    "matting": true
+  }
+]

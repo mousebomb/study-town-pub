@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "item/food-fish",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一小堆金黄色的小鱼干零食，三四条叠在一起，干爽有光泽，2.5D 斜俯视视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8101
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "item/food-bone",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一根卡通风格的肉骨头，米白色，两端圆润饱满，2.5D 斜俯视视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8102
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "item/toy-cat-wand",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一根逗猫棒，细木杆顶端系着彩色羽毛和一个小铃铛，2.5D 斜俯视视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8103
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "item/pet-raincoat",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一件小巧的宠物雨衣，明黄色防水布，带小帽子和背带，平铺展开摆放，2.5D 斜俯视视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8104
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "item/pet-collar",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一条红色宠物项圈，皮质带子，上面挂着一枚金色小铃铛，摆成圆环形，2.5D 斜俯视视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8105
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "item/furn-bed",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一张小巧的单人床，木质床架，粉色被子白色床单，床头有一个小枕头，2.5D 斜俯视视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8106
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "item/furn-desk",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一张儿童书桌，浅木色桌面，桌下带两个小抽屉，桌面空着，2.5D 斜俯视视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8107
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "item/furn-rug",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一块圆形地毯，暖黄色底色带简单几何花纹，平铺展开，2.5D 斜俯视视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8108
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "item/furn-plant",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一盆绿色小盆栽，陶土花盆，叶片圆润茂盛，2.5D 斜俯视视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8109
+    },
+    "matting": true,
+    "trim": true
+  },
+  {
+    "slug": "item/furn-lamp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一盏落地灯，细长金属灯杆，米色布艺灯罩，灯罩透出温暖的光，2.5D 斜俯视视角，纯白背景，居中",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8110
+    },
+    "matting": true,
+    "trim": true
+  }
+]

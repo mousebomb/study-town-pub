@@ -1,0 +1,1455 @@
+{
+  "app/icon": {
+    "src": "assets-src/icon.png",
+    "out": "public/icon-512.png",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n应用图标，正方形满版构图，正中央一栋童话小屋，红瓦尖顶，米白墙，暖黄窗光，屋旁一棵圆冠大树，脚下绿色草坡，浅蓝天空，四周留白均匀，无边框，无圆角外框，画面里没有任何文字",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 7003,
+    "jobId": "job_3ff9d74a8c63",
+    "outWidth": 512,
+    "trim": false,
+    "matting": false,
+    "note": "站点图标源图。生图会自带圆角卡片白边，后处理做两步：①圆角外白边用最近邻铺底+大半径模糊盖掉（直接最近邻会沿列拉出竖条纹）；②裁 (72,66,472,466) 放大到 768 让主体占满。各尺寸由 tools/render-icon.mjs 输出；③圆角不在源图里，由 render-icon.mjs 在最终尺寸上 clip（半径 = 边长×0.22），四角透明"
+  },
+  "char/base": {
+    "src": "assets-src/char/base.png",
+    "out": "public/assets/char/base.webp",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "prompt": "四年级亚洲小女孩，黑色齐肩短发，圆脸，大眼睛，表情温和\n穿白色短袖衬衫和藏青百褶裙校服，正面站姿，双手自然下垂，**全身立绘，从头到脚完整入画，双脚和鞋子都在画面内**，人物占画面高度约 85%，四周留白，纯白背景，左右对称",
+    "negative": "半身, 特写, 裁切, 膝盖以上, 多余手指, 畸形手, 侧脸, 背面, 文字, 水印, 阴影投射到背景",
+    "size": [
+      832,
+      1248
+    ],
+    "seed": 5001,
+    "jobId": "job_afd66bd73161",
+    "outWidth": 768,
+    "matting": true,
+    "note": ""
+  },
+  "item/food-bone": {
+    "src": "assets-src/item/food-bone.png",
+    "out": "public/assets/item/food-bone.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一根卡通风格的肉骨头，米白色，两端圆润饱满，2.5D 斜俯视视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8102,
+    "jobId": "job_64904bec75d4",
+    "outWidth": 160,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "item/food-fish": {
+    "src": "assets-src/item/food-fish.png",
+    "out": "public/assets/item/food-fish.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一小堆金黄色的小鱼干零食，三四条叠在一起，干爽有光泽，2.5D 斜俯视视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8101,
+    "jobId": "job_7be0ed622e00",
+    "outWidth": 160,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "item/furn-bed": {
+    "src": "assets-src/item/furn-bed.png",
+    "out": "public/assets/item/furn-bed.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一张小巧的单人床，木质床架，粉色被子白色床单，床头有一个小枕头，2.5D 斜俯视视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8106,
+    "jobId": "job_64a3df9559b6",
+    "outWidth": 160,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "item/furn-desk": {
+    "src": "assets-src/item/furn-desk.png",
+    "out": "public/assets/item/furn-desk.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一张儿童书桌，浅木色桌面，桌下带两个小抽屉，桌面空着，2.5D 斜俯视视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8107,
+    "jobId": "job_2391eeccb848",
+    "outWidth": 160,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "item/furn-lamp": {
+    "src": "assets-src/item/furn-lamp.png",
+    "out": "public/assets/item/furn-lamp.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一盏落地灯，细长金属灯杆，米色布艺灯罩，灯罩透出温暖的光，2.5D 斜俯视视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8110,
+    "jobId": "job_d6d73471332d",
+    "outWidth": 160,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "item/furn-plant": {
+    "src": "assets-src/item/furn-plant.png",
+    "out": "public/assets/item/furn-plant.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一盆绿色小盆栽，陶土花盆，叶片圆润茂盛，2.5D 斜俯视视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8109,
+    "jobId": "job_517d111a55a7",
+    "outWidth": 160,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "item/furn-rug": {
+    "src": "assets-src/item/furn-rug.png",
+    "out": "public/assets/item/furn-rug.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一块圆形地毯，暖黄色底色带简单几何花纹，平铺展开，2.5D 斜俯视视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8108,
+    "jobId": "job_7f5b533103ff",
+    "outWidth": 160,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "item/pet-collar": {
+    "src": "assets-src/item/pet-collar.png",
+    "out": "public/assets/item/pet-collar.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一条红色宠物项圈，皮质带子，上面挂着一枚金色小铃铛，摆成圆环形，2.5D 斜俯视视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8105,
+    "jobId": "job_1ea0a6af278f",
+    "outWidth": 160,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "item/pet-raincoat": {
+    "src": "assets-src/item/pet-raincoat.png",
+    "out": "public/assets/item/pet-raincoat.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一件小巧的宠物雨衣，明黄色防水布，带小帽子和背带，平铺展开摆放，2.5D 斜俯视视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8104,
+    "jobId": "job_a1da1dc9fb99",
+    "outWidth": 160,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "item/toy-cat-wand": {
+    "src": "assets-src/item/toy-cat-wand.png",
+    "out": "public/assets/item/toy-cat-wand.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一根逗猫棒，细木杆顶端系着彩色羽毛和一个小铃铛，2.5D 斜俯视视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8103,
+    "jobId": "job_a145f6fa3ff2",
+    "outWidth": 160,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "map/bench": {
+    "src": "assets-src/map/bench.png",
+    "out": "public/assets/map/bench.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一张木质公园长椅，浅棕色木条，深色铁脚，2.5D 斜俯视视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 3006,
+    "jobId": "job_32177548d966",
+    "outWidth": 160,
+    "matting": true,
+    "note": ""
+  },
+  "map/building-fountain": {
+    "src": "assets-src/map/building-fountain.png",
+    "out": "public/assets/map/building-fountain.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一座圆形小喷泉，浅灰色石台，中间有小水柱，水面淡蓝色，2.5D 斜俯视视角，纯白背景，单个建筑",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 2006,
+    "jobId": "job_513d6003d448",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "map/building-furniture": {
+    "src": "assets-src/map/building-furniture.png",
+    "out": "public/assets/map/building-furniture.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一间温馨的家具店，原木色外墙，橱窗里摆着一把椅子和一盏台灯，2.5D 斜俯视视角，纯白背景，单个建筑",
+    "negative": "",
+    "size": [
+      768,
+      768
+    ],
+    "seed": 2012,
+    "jobId": "job_4c28d551b9d2",
+    "outWidth": 192,
+    "matting": true,
+    "note": ""
+  },
+  "map/building-home": {
+    "src": "assets-src/map/building-home.png",
+    "out": "public/assets/map/building-home.webp",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一栋温馨的小房子，米白色墙，浅棕木门，红色斜屋顶，窗台有小花盆，2.5D 斜俯视视角，正面朝向画面下方，纯白背景，单个建筑",
+    "negative": "人物, 汽车, 文字, 阴影投射到背景",
+    "size": [
+      768,
+      768
+    ],
+    "seed": 2001,
+    "jobId": "job_b5808aeab787",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "map/building-park-gate": {
+    "src": "assets-src/map/building-park-gate.png",
+    "out": "public/assets/map/building-park-gate.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n公园入口的木质拱门，缠着绿色藤蔓和小花，2.5D 斜俯视视角，正面朝向画面下方，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 2005,
+    "jobId": "job_a221dd91ad9d",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "map/building-pet-shop": {
+    "src": "assets-src/map/building-pet-shop.png",
+    "out": "public/assets/map/building-pet-shop.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一间可爱的宠物店，浅橙色外墙，门口有猫爪图案的招牌（不要文字），橱窗里放着猫窝，2.5D 斜俯视视角，纯白背景，单个建筑",
+    "negative": "",
+    "size": [
+      768,
+      768
+    ],
+    "seed": 2011,
+    "jobId": "job_b8a6582c5bcf",
+    "outWidth": 192,
+    "matting": true,
+    "note": ""
+  },
+  "map/building-school": {
+    "src": "assets-src/map/building-school.png",
+    "out": "public/assets/map/building-school.webp",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一栋小小的两层学校建筑，浅砖红色墙，白色窗框，门前有旗杆，2.5D 斜俯视视角，正面朝向画面下方，纯白背景，单个建筑",
+    "negative": "人物, 文字, 招牌文字, 阴影投射到背景",
+    "size": [
+      768,
+      768
+    ],
+    "seed": 2004,
+    "jobId": "job_2757449a1200",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "map/building-shop-basic": {
+    "src": "assets-src/map/building-shop-basic.png",
+    "out": "public/assets/map/building-shop-basic.webp",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一栋小巧的两层服装店，粉白色外墙，橱窗里挂着裙子，门前有遮阳棚和盆栽，2.5D 斜俯视视角，正面朝向画面下方，纯白背景，单个建筑",
+    "negative": "人物, 文字, 招牌文字, 阴影投射到背景",
+    "size": [
+      768,
+      768
+    ],
+    "seed": 2002,
+    "jobId": "job_143f2818cd7a",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "map/building-shop-star": {
+    "src": "assets-src/map/building-shop-star.png",
+    "out": "public/assets/map/building-shop-star.webp",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一栋精致的高级服装店，淡紫色外墙，金色装饰线条，屋顶有星星装饰，橱窗发光，2.5D 斜俯视视角，正面朝向画面下方，纯白背景，单个建筑",
+    "negative": "人物, 文字, 招牌文字, 阴影投射到背景",
+    "size": [
+      768,
+      768
+    ],
+    "seed": 2003,
+    "jobId": "job_9e47b76133ad",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "map/bush-01": {
+    "src": "assets-src/map/bush-01.png",
+    "out": "public/assets/map/bush-01.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一丛低矮的圆形灌木，浅绿带黄边，2.5D 斜俯视视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 3003,
+    "jobId": "job_f426f9e7ed9b",
+    "outWidth": 160,
+    "matting": true,
+    "note": ""
+  },
+  "map/flower-01": {
+    "src": "assets-src/map/flower-01.png",
+    "out": "public/assets/map/flower-01.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一小簇混色野花，白色、粉色和黄色的小花，2.5D 斜俯视视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 3004,
+    "jobId": "job_aa744e09b603",
+    "outWidth": 160,
+    "matting": true,
+    "note": ""
+  },
+  "map/ground-grass": {
+    "src": "assets-src/map/ground-grass.png",
+    "out": "public/assets/map/ground-grass.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一块方形草地地块，浅绿色，细密草纹，俯视 2.5D 斜角，边缘自然不规则，纯白背景，单个地块",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 1001,
+    "jobId": "job_3e0a3c0a61d7",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "map/ground-stone": {
+    "src": "assets-src/map/ground-stone.png",
+    "out": "public/assets/map/ground-stone.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一块方形石板路地块，浅米灰色石板拼接，缝隙自然，俯视 2.5D 斜角，纯白背景，单个地块",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 1002,
+    "jobId": "job_f684923f3c03",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "map/ground-water": {
+    "src": "assets-src/map/ground-water.png",
+    "out": "public/assets/map/ground-water.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一块方形浅水池塘地块，淡蓝色水面，细小波纹，俯视 2.5D 斜角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 1003,
+    "jobId": "job_8dc973195451",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "map/icon-arena": {
+    "src": "assets-src/map/icon-arena.png",
+    "out": "public/assets/map/icon-arena.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一面木质圆盾，盾前交叉放着两把木剑，红棕配色，2.5D 斜视角，纯白背景，单个物品",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8104,
+    "jobId": "job_b0ce7d55f61f",
+    "outWidth": 192,
+    "matting": true,
+    "note": ""
+  },
+  "map/icon-castle": {
+    "src": "assets-src/map/icon-castle.png",
+    "out": "public/assets/map/icon-castle.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一座小型的童话石头城堡，尖顶塔楼，白色和浅灰色石墙，蓝色屋顶，2.5D 斜俯视视角，纯白背景，单个建筑",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8001,
+    "jobId": "job_5bbfca6e0f5d",
+    "outWidth": 192,
+    "matting": true,
+    "note": ""
+  },
+  "map/icon-factory": {
+    "src": "assets-src/map/icon-factory.png",
+    "out": "public/assets/map/icon-factory.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一座小工厂，浅灰色厂房，红色砖砌烟囱，屋顶有齿轮装饰，2.5D 斜俯视视角，纯白背景，单个建筑",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8003,
+    "jobId": "job_ef37b5bee569",
+    "outWidth": 192,
+    "matting": true,
+    "note": ""
+  },
+  "map/icon-fire": {
+    "src": "assets-src/map/icon-fire.png",
+    "out": "public/assets/map/icon-fire.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一团卡通风格的营火，橙红色火焰，底部有几块木柴，2.5D 视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8008,
+    "jobId": "job_fe2d0b4b8cc6",
+    "outWidth": 192,
+    "matting": true,
+    "note": ""
+  },
+  "map/icon-forest": {
+    "src": "assets-src/map/icon-forest.png",
+    "out": "public/assets/map/icon-forest.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一小片松树林，三棵高低不同的松树，深浅绿色层次分明，2.5D 斜俯视视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8002,
+    "jobId": "job_4d6701e68c0a",
+    "outWidth": 192,
+    "matting": true,
+    "note": ""
+  },
+  "map/icon-maze": {
+    "src": "assets-src/map/icon-maze.png",
+    "out": "public/assets/map/icon-maze.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一个复古指南针，圆形黄铜外壳，米白色表盘，红色指针指向右上，2.5D 视角，纯白背景，单个物品",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8105,
+    "jobId": "job_9e0dd590bc44",
+    "outWidth": 192,
+    "matting": true,
+    "note": ""
+  },
+  "map/icon-rainbow": {
+    "src": "assets-src/map/icon-rainbow.png",
+    "out": "public/assets/map/icon-rainbow.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一道小彩虹，颜色柔和，底部有两朵白云，2.5D 视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8007,
+    "jobId": "job_a3b0f620377d",
+    "outWidth": 192,
+    "matting": true,
+    "note": ""
+  },
+  "map/icon-windmill": {
+    "src": "assets-src/map/icon-windmill.png",
+    "out": "public/assets/map/icon-windmill.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一座彩色的风车，白色塔身，红白相间的叶片，2.5D 斜俯视视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 8006,
+    "jobId": "job_e4fdd8977bd5",
+    "outWidth": 192,
+    "matting": true,
+    "note": ""
+  },
+  "map/lamp": {
+    "src": "assets-src/map/lamp.png",
+    "out": "public/assets/map/lamp.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一盏复古街灯，深绿色灯柱，暖黄色灯罩，2.5D 斜俯视视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 3005,
+    "jobId": "job_2bdae8afe04c",
+    "outWidth": 160,
+    "matting": true,
+    "note": ""
+  },
+  "map/postbox": {
+    "src": "assets-src/map/postbox.png",
+    "out": "public/assets/map/postbox.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一个红色圆顶邮筒，复古造型，2.5D 斜俯视视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 3008,
+    "jobId": "job_4a402d61c4ac",
+    "outWidth": 160,
+    "matting": true,
+    "note": ""
+  },
+  "map/signpost": {
+    "src": "assets-src/map/signpost.png",
+    "out": "public/assets/map/signpost.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一个木质路牌，两块指方向的木牌，无文字，2.5D 斜俯视视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 3007,
+    "jobId": "job_a6ebd4939a0b",
+    "outWidth": 160,
+    "matting": true,
+    "note": ""
+  },
+  "map/town-center": {
+    "src": "assets-src/map/town-center.png",
+    "out": "public/assets/map/town-center.webp",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一座童话小镇的全景插画，绿色草坡，几栋小房子，一条小溪，远处有山和云，天空淡蓝偏暖，构图开阔，没有人物，没有文字",
+    "negative": "人物, 文字, 招牌, 水印",
+    "size": [
+      1024,
+      1024
+    ],
+    "seed": 4001,
+    "jobId": "job_09d3d84d8932",
+    "outWidth": 1024,
+    "matting": false,
+    "note": ""
+  },
+  "map/tree-01": {
+    "src": "assets-src/map/tree-01.png",
+    "out": "public/assets/map/tree-01.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一棵圆润的樱花树，粉色花冠，深棕色树干，2.5D 斜俯视视角，纯白背景，单个树",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 3001,
+    "jobId": "job_8a21eb4a1a67",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "map/tree-02": {
+    "src": "assets-src/map/tree-02.png",
+    "out": "public/assets/map/tree-02.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一棵高大的常绿树，深绿色伞状树冠，粗壮树干，2.5D 斜俯视视角，纯白背景，单个树",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 3002,
+    "jobId": "job_c9f3aaeaba65",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/aoqun-moon": {
+    "src": "assets-src/outfit/aoqun-moon.png",
+    "out": "public/assets/outfit/aoqun-moon.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色低盘发，插一支白玉小簪，额前留一点碎发；把身上的校服换成中国传统明制袄裙，月白色交领右衽长袄，袖口宽大，下配浅蓝色马面裙，裙门平整，两侧打褶，裙长到脚踝。这是中国传统袄裙，不是和服，也不是韩服。姿势、手臂位置、背景完全不变，鞋子换成月白色布面绣花鞋",
+    "negative": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 现代校服, 运动服, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5310,
+    "jobId": "job_25f4ee18ef20",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/beizi-apricot": {
+    "src": "assets-src/outfit/beizi-apricot.png",
+    "out": "public/assets/outfit/beizi-apricot.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色半扎发，用一支木簪固定，头发自然披在背后；把身上的校服换成中国传统宋制褙子，杏色对襟长褙子，直领，衣摆垂到小腿，里面是白色抹胸和米白色长裙，整体清雅。这是中国传统褙子，不是和服，也不是韩服。姿势、手臂位置、背景完全不变，鞋子换成杏色布面绣花鞋",
+    "negative": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 现代校服, 运动服, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5312,
+    "jobId": "job_a38b21efd3b2",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/berry": {
+    "src": "assets-src/outfit/berry.png",
+    "out": "public/assets/outfit/berry.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色双马尾，发梢微卷，两边各扎一个红色草莓发圈；把身上的校服换成浅粉色草莓图案背带裤，里面是白色短袖 T 恤，背带上有两颗草莓扣。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5201,
+    "jobId": "job_5c246c38804c",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/concert": {
+    "src": "assets-src/outfit/concert.png",
+    "out": "public/assets/outfit/concert.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色大波浪卷发，发尾微卷披在肩上，头上戴一个细珍珠发箍；把身上的校服换成深蓝色丝绒演出长裙，无袖，收腰，裙摆自然垂到脚踝，腰间有一圈细银色亮片。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5209,
+    "jobId": "job_e7210f5486ac",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/floral": {
+    "src": "assets-src/outfit/floral.png",
+    "out": "public/assets/outfit/floral.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色双麻花辫，辫子垂在胸前，用浅绿色小发绳扎紧；把身上的校服换成米白色田园碎花连衣裙，裙子外面套一件浅绿色薄开衫，裙摆到膝盖下方。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5204,
+    "jobId": "job_ef2dc8e2a890",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/gown": {
+    "src": "assets-src/outfit/gown.png",
+    "out": "public/assets/outfit/gown.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【必须严格保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色、发型和发色完全不变，只替换衣服】只把身上的校服换成浅蓝色长袖晚礼服，方领，收腰，裙摆自然垂到脚踝，领口有一圈细银色滚边。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5111,
+    "jobId": "job_a44d9eb860f2",
+    "outWidth": 640,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/hanfu": {
+    "src": "assets-src/outfit/hanfu.png",
+    "out": "public/assets/outfit/hanfu.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色丸子头，头顶扎一个圆发髻，系着浅青色发带，两侧留几缕碎发；把身上的校服换成浅青色汉服襦裙，交领右衽，宽袖，腰间系着浅蓝色长腰带，裙摆垂到脚踝。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5206,
+    "jobId": "job_9e815dc3b5be",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/hoodie": {
+    "src": "assets-src/outfit/hoodie.png",
+    "out": "public/assets/outfit/hoodie.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【必须严格保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色、发型和发色完全不变，只替换衣服】只把身上的校服换成浅黄色连帽卫衣配深蓝短裤，卫衣帽子自然垂在背后。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5109,
+    "jobId": "job_946a8be2c39e",
+    "outWidth": 640,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/jeans": {
+    "src": "assets-src/outfit/jeans.png",
+    "out": "public/assets/outfit/jeans.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n只把身上的校服换成浅蓝色牛仔背带裙，里面是白色短袖 T 恤，背带上有两颗金属扣。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5008,
+    "jobId": "job_03dcb63e3c01",
+    "outWidth": 640,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/kimono": {
+    "src": "assets-src/outfit/kimono.png",
+    "out": "public/assets/outfit/kimono.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【必须严格保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色、发型和发色完全不变，只替换衣服】只把身上的校服换成樱粉色的日式浴衣，宽腰带系在腰间，袖口宽大，裙长到小腿。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5110,
+    "jobId": "job_b05869688125",
+    "outWidth": 640,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/knit": {
+    "src": "assets-src/outfit/knit.png",
+    "out": "public/assets/outfit/knit.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色半扎发，头顶扎一个小丸子，别着红色蝴蝶结，其余头发自然披在肩上；把身上的校服换成米白色麻花针织连衣裙，高领，袖子略长盖住手腕，脖子上围着一条红色围巾。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5205,
+    "jobId": "job_314f82248f7c",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/lolita-black": {
+    "src": "assets-src/outfit/lolita-black.png",
+    "out": "public/assets/outfit/lolita-black.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色低双马尾，发尾微卷，头顶戴一条黑色蕾丝发带，系黑色蝴蝶结；把身上的校服换成欧式哥特洛丽塔连衣裙，黑色裙身，白色蕾丝领口和袖口，胸前有一枚银色小胸针，裙摆蓬松，裙边绣着一只小黑猫，长度到膝盖下方。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 猫耳, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5303,
+    "jobId": "job_16d1b0119493",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/lolita-blue": {
+    "src": "assets-src/outfit/lolita-blue.png",
+    "out": "public/assets/outfit/lolita-blue.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色编发皇冠，头发在头顶盘成一圈麻花辫，两侧留少量碎发，系浅蓝色缎带；把身上的校服换成欧式古典洛丽塔连衣裙，雾蓝色裙身，白色蕾丝围裙，泡泡袖，裙摆有一圈小花边，长度到膝盖下方。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5302,
+    "jobId": "job_6e6204a0d7de",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/lolita-red": {
+    "src": "assets-src/outfit/lolita-red.png",
+    "out": "public/assets/outfit/lolita-red.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色双螺旋卷发，两侧卷发垂到肩膀，各系一个酒红色蝴蝶结；把身上的校服换成欧式古典洛丽塔连衣裙，酒红色裙身，白色蕾丝领口和袖口，外面系白色荷叶边围裙，裙摆蓬松到膝盖下方。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5301,
+    "jobId": "job_9073c3f81d79",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/lolita-rose": {
+    "src": "assets-src/outfit/lolita-rose.png",
+    "out": "public/assets/outfit/lolita-rose.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色半扎卷发，头顶别着一朵深粉色小玫瑰发饰，卷发自然披在肩上；把身上的校服换成欧式复古茶会连衣裙，玫瑰粉色，方领，白色蕾丝领边，袖子到手肘，裙摆有两层薄纱，长度到小腿。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5304,
+    "jobId": "job_db12d41e5b76",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/lolita-snow": {
+    "src": "assets-src/outfit/lolita-snow.png",
+    "out": "public/assets/outfit/lolita-snow.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色长直发，头发垂到胸口，头顶戴一条白色蕾丝发带；把身上的校服换成欧式冬季洛丽塔连衣裙，冰白色裙身配浅蓝色内衬，肩上披一件白色短披肩，领口和裙摆有毛绒边，裙长到小腿。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5305,
+    "jobId": "job_12650b5a1481",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/lolita-wisteria": {
+    "src": "assets-src/outfit/lolita-wisteria.png",
+    "out": "public/assets/outfit/lolita-wisteria.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色侧编发，一条麻花辫垂在右肩前，辫子上别着几朵浅紫色小花；把身上的校服换成欧式洛丽塔连衣裙，浅紫藤色裙身，白色蕾丝围裙，泡泡袖，裙摆有一圈淡紫色缎带，长度到膝盖下方。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "和服, 日式浴衣, 韩服, 现代校服, 运动服, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5306,
+    "jobId": "job_9839ad6546e9",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/mamian-blue": {
+    "src": "assets-src/outfit/mamian-blue.png",
+    "out": "public/assets/outfit/mamian-blue.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色低盘发，用银色小簪固定，两侧留几缕碎发；把身上的校服换成中国传统明制汉服，浅蓝色立领短袄配黛蓝色马面裙，裙门平整，两侧打褶，裙门上有银色暗纹，裙长到脚踝。这是中国传统马面裙，不是和服，也不是百褶裙。姿势、手臂位置、背景完全不变，鞋子换成深蓝色布面绣花鞋",
+    "negative": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 现代校服, 运动服, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5308,
+    "jobId": "job_a41cc2cb31f1",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/mamian-red": {
+    "src": "assets-src/outfit/mamian-red.png",
+    "out": "public/assets/outfit/mamian-red.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色高髻，用红色发带扎起，插一支金色小发簪，两侧留少量碎发；把身上的校服换成中国传统明制汉服，白色立领短袄配正红色马面裙，裙身前后的裙门平整，两侧是整齐的褶子，裙门上有金色织金花纹，裙长到脚踝。这是中国传统马面裙，不是和服，也不是百褶裙。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 现代校服, 运动服, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5307,
+    "jobId": "job_447b5d7da406",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/moon": {
+    "src": "assets-src/outfit/moon.png",
+    "out": "public/assets/outfit/moon.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色齐刘海长发，头发垂到胸口，右侧别着一支弯月形状的银色发簪；把身上的校服换成银蓝色浴衣，上面印着白色月亮和云纹，宽腰带是深蓝色的，袖口宽大，裙长到小腿。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5210,
+    "jobId": "job_c4d32d1a8e92",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/mori": {
+    "src": "assets-src/outfit/mori.png",
+    "out": "public/assets/outfit/mori.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色长直发，头发自然垂到腰下，两侧别着两朵很小的白色雏菊发饰；把身上的校服换成鼠尾草绿色森系长裙，棉麻质感，领口是简单的圆领，裙摆有几层褶皱，到脚踝。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5207,
+    "jobId": "job_1ce8fc12e7cb",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/pink": {
+    "src": "assets-src/outfit/pink.png",
+    "out": "public/assets/outfit/pink.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n只把身上的校服换成浅粉色连衣裙，圆领，裙摆到膝盖上方。脸、发型、姿势、手臂位置、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5003,
+    "jobId": "job_3acf51ec59c1",
+    "outWidth": 768,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/preppy": {
+    "src": "assets-src/outfit/preppy.png",
+    "out": "public/assets/outfit/preppy.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色齐刘海波波头，发尾刚好到下巴；把身上的校服换成藏青色学院风西装外套，里面是白衬衫和酒红色领结，下装是灰红格纹百褶裙。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5203,
+    "jobId": "job_a5f18be19ea0",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/princess": {
+    "src": "assets-src/outfit/princess.png",
+    "out": "public/assets/outfit/princess.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【必须严格保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色、发型和发色完全不变，只替换衣服】只把身上的校服换成浅粉色公主礼服，泡泡袖，一层层薄纱裙摆，裙长到小腿。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5107,
+    "jobId": "job_eebcf6d92a60",
+    "outWidth": 640,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/qipao-bamboo": {
+    "src": "assets-src/outfit/qipao-bamboo.png",
+    "out": "public/assets/outfit/qipao-bamboo.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色低盘发，别一枚珍珠发夹，两侧留少量碎发；把身上的校服换成中国传统长款旗袍，墨绿色，立领，斜襟盘扣，短袖，裙身印着淡墨竹叶，裙摆垂到脚踝。裙摆两侧完全闭合，没有任何开衩，裙身是一整片直到脚踝，版型端庄。这是中国传统旗袍，不是和服。姿势、手臂位置、背景完全不变，鞋子换成墨绿色布面绣花鞋",
+    "negative": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 开衩, 高开衩, 露腿, 现代校服, 运动服, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5311,
+    "jobId": "job_b236060b6bde",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/ruqun-peach": {
+    "src": "assets-src/outfit/ruqun-peach.png",
+    "out": "public/assets/outfit/ruqun-peach.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型梳成黑色双环髻，两个小发髻在头顶两侧，系桃花色发带，插一支桃花小发簪；把身上的校服换成中国传统唐制齐胸襦裙，淡粉色上衣，裙头束在胸口上方，裙摆垂到脚踝，肩上披一条浅杏色薄披帛。这是中国传统襦裙，不是和服，也不是韩服。姿势、手臂位置、背景完全不变，鞋子换成粉色布面绣花鞋",
+    "negative": "和服, 日式浴衣, 韩服, 振袖, 背后打结的腰带, 木屐, 现代校服, 运动服, 文字, 水印",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5309,
+    "jobId": "job_3396ebcaebbd",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/sailor": {
+    "src": "assets-src/outfit/sailor.png",
+    "out": "public/assets/outfit/sailor.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n只把身上的校服换成蓝色水手服，白色领子带两条深蓝飘带，下装是藏青百褶裙。脸、发型、姿势、手臂位置、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5004,
+    "jobId": "job_260d3aebeda0",
+    "outWidth": 768,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/school": {
+    "src": "assets-src/outfit/school.png",
+    "out": "public/assets/outfit/school.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n保持人物完全不变，衣服确认为白色短袖衬衫配藏青百褶裙校服，领口工整，其他部位不要改动",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5002,
+    "jobId": "job_2e643f971663",
+    "outWidth": 768,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/sport": {
+    "src": "assets-src/outfit/sport.png",
+    "out": "public/assets/outfit/sport.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色高马尾，用蓝色发圈扎在头顶偏后，发尾自然垂到肩膀；把身上的校服换成浅蓝色运动套装，外套两侧有白色竖条纹，拉链拉到胸口，下装是同色运动长裤。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5202,
+    "jobId": "job_9db56f5ddf7a",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/star": {
+    "src": "assets-src/outfit/star.png",
+    "out": "public/assets/outfit/star.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【必须严格保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色、发型和发色完全不变，只替换衣服】只把身上的校服换成深紫色星空长裙，裙摆上有细小的金色星星点缀，长袖，裙长到小腿。脸、发型、姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5106,
+    "jobId": "job_db6f2868575c",
+    "outWidth": 640,
+    "matting": true,
+    "note": ""
+  },
+  "outfit/starry": {
+    "src": "assets-src/outfit/starry.png",
+    "out": "public/assets/outfit/starry.webp",
+    "capability": "image.edit",
+    "variant": "qwen-image-edit-2509",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n【保持输入图里人物的脸型、五官、眼睛、鼻子、嘴巴、肤色完全不变，只更换发型和衣服】把发型换成黑色侧马尾，用淡紫色发圈扎在右耳后方，马尾自然垂到肩膀；把身上的校服换成淡紫色连帽卫衣裙，裙摆和袖口印着小小的金色星星，帽子垂在背后，裙长到膝盖。姿势、手臂位置、鞋子、背景完全不变",
+    "negative": "",
+    "size": [
+      null,
+      null
+    ],
+    "seed": 5208,
+    "jobId": "job_c6a582a4da8e",
+    "outWidth": 640,
+    "trim": false,
+    "matting": true,
+    "note": ""
+  },
+  "pet/cat": {
+    "src": "assets-src/pet/cat.png",
+    "out": "public/assets/pet/cat.webp",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一只坐着的橘白相间小猫，圆脸大眼睛，正脸看向镜头，表情可爱，2.5D 视角，纯白背景，全身完整",
+    "negative": "多余腿, 畸形的脸, 文字, 水印, 阴影投射到背景",
+    "size": [
+      768,
+      768
+    ],
+    "seed": 6001,
+    "jobId": "job_9bd19ab05924",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "pet/dog": {
+    "src": "assets-src/pet/dog.png",
+    "out": "public/assets/pet/dog.webp",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一只坐着的柯基犬，橘白毛色，短腿，圆脸大耳朵，正脸看向镜头，表情可爱，2.5D 视角，纯白背景，全身完整",
+    "negative": "多余腿, 畸形的脸, 文字, 水印, 阴影投射到背景",
+    "size": [
+      768,
+      768
+    ],
+    "seed": 6002,
+    "jobId": "job_b1e0c68f4fe7",
+    "outWidth": 256,
+    "matting": true,
+    "note": ""
+  },
+  "ui/chest": {
+    "src": "assets-src/ui/chest.png",
+    "out": "public/assets/ui/chest.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一个木质宝箱，棕色木板，金色锁扣，箱盖微微打开透出暖光，2.5D 视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 7004,
+    "jobId": "job_cd9489ec0cca",
+    "outWidth": 128,
+    "matting": true,
+    "note": ""
+  },
+  "ui/coin": {
+    "src": "assets-src/ui/coin.png",
+    "out": "public/assets/ui/coin.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一枚金色圆形游戏金币，表面有星星浮雕，扁平加轻微立体感，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 7001,
+    "jobId": "job_2b68a06cb3b0",
+    "outWidth": 128,
+    "matting": true,
+    "note": "",
+    "trim": true
+  },
+  "ui/dice": {
+    "src": "assets-src/ui/dice.png",
+    "out": "public/assets/ui/dice.webp",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一颗白色圆角骰子，2.5D 斜俯视，纯白背景。可见三个面，点数各不相同：顶面只有 1 个黑点（在正中），左面只有 2 个黑点（对角排列），右面只有 3 个黑点（斜线排列）。三个面加起来一共 6 个黑点，不要更多。",
+    "negative": "多个面出现相同点数, 4 点, 5 点, 6 点, 多余的黑点, 两个面都是 5 点, 文字, 阴影投射到背景",
+    "size": [
+      768,
+      768
+    ],
+    "seed": 7104,
+    "jobId": "job_be56fb2f5765",
+    "outWidth": 128,
+    "matting": true,
+    "note": "",
+    "trim": true
+  },
+  "ui/lock": {
+    "src": "assets-src/ui/lock.png",
+    "out": "public/assets/ui/lock.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一把小巧的铜色挂锁，闭合状态，圆润造型，2.5D 视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 7005,
+    "jobId": "job_c0e667d264ae",
+    "outWidth": 96,
+    "matting": true,
+    "note": "",
+    "trim": true
+  },
+  "ui/nav-mistakes": {
+    "src": "assets-src/ui/nav-mistakes.png",
+    "out": "public/assets/ui/nav-mistakes.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一本摊开的笔记本，米色纸页，页面上夹着一支红色铅笔，图标化造型，2.5D 斜俯视视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 7104,
+    "jobId": "job_4f12c95888fd",
+    "outWidth": 96,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "ui/nav-pet": {
+    "src": "assets-src/ui/nav-pet.png",
+    "out": "public/assets/ui/nav-pet.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一个圆润可爱的动物爪印，暖棕色，肉垫饱满，图标化造型，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 7102,
+    "jobId": "job_8a68fe6af750",
+    "outWidth": 96,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "ui/nav-room": {
+    "src": "assets-src/ui/nav-room.png",
+    "out": "public/assets/ui/nav-room.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一张小巧的布艺双人沙发，暖橙色，靠背和扶手圆润，图标化造型，2.5D 视角，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 7103,
+    "jobId": "job_9e2abb3bd8ee",
+    "outWidth": 96,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "ui/nav-settings": {
+    "src": "assets-src/ui/nav-settings.png",
+    "out": "public/assets/ui/nav-settings.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一枚圆润的金属齿轮，暖灰色，齿数不多，中间有圆孔，图标化造型，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 7105,
+    "jobId": "job_ed7e63449ba8",
+    "outWidth": 96,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "ui/nav-wardrobe": {
+    "src": "assets-src/ui/nav-wardrobe.png",
+    "out": "public/assets/ui/nav-wardrobe.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一个木质衣架，上面挂着一条粉色小裙子，没有挂衣杆，孤立摆放，图标化造型，扁平加轻微立体感，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 7201,
+    "jobId": "job_29275364ce47",
+    "outWidth": 96,
+    "trim": true,
+    "matting": true,
+    "note": ""
+  },
+  "ui/star": {
+    "src": "assets-src/ui/star.png",
+    "out": "public/assets/ui/star.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一颗圆润的五角星，暖金黄色，边缘柔和发光，纯白背景，居中",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 7002,
+    "jobId": "job_9811c296c96b",
+    "outWidth": 128,
+    "matting": true,
+    "note": "",
+    "trim": true
+  }
+}

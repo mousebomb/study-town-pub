@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "pet/cat",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一只坐着的橘白相间小猫，圆脸大眼睛，正脸看向镜头，表情可爱，2.5D 视角，纯白背景，全身完整",
+      "negative_prompt": "多余腿, 畸形的脸, 文字, 水印, 阴影投射到背景",
+      "width": 768,
+      "height": 768,
+      "steps": 8,
+      "cfg": 1.0,
+      "seed": 6001
+    },
+    "matting": true
+  },
+  {
+    "slug": "pet/dog",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一只坐着的柯基犬，橘白毛色，短腿，圆脸大耳朵，正脸看向镜头，表情可爱，2.5D 视角，纯白背景，全身完整",
+      "negative_prompt": "多余腿, 畸形的脸, 文字, 水印, 阴影投射到背景",
+      "width": 768,
+      "height": 768,
+      "steps": 8,
+      "cfg": 1.0,
+      "seed": 6002
+    },
+    "matting": true
+  }
+]

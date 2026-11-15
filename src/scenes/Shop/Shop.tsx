@@ -1,0 +1,143 @@
+import { useGame } from '../../game/state'
+import { SHOPS, shopItems } from '../../game/items'
+import type { Item, SaveData, Slot } from '../../game/types'
+import './Shop.css'
+import Icon, { type IconName } from '../../components/Icon'
+
+/** 每家店的图标，复用导航图标，不必为 4 家店单独生图 */
+const SHOP_ICON: Record<string, IconName> = {
+  'shop-basic': 'wardrobe',
+  'shop-star': 'star',
+  'shop-pet': 'pet',
+  'shop-furniture': 'room',
+}
+
+/** 穿戴类商品在卡片上的小标签 */
+const SLOT_TAG: Record<Slot, string> = {
+  outfit: '衣服',
+  hair: '发型',
+  shoes: '鞋子',
+  accessory: '配饰',
+}
+
+/** 商品种类标签 */
+function kindTag(item: Item): string {
+  if (item.kind === 'wear' && item.slot) return SLOT_TAG[item.slot]
+  if (item.kind === 'furniture') return '家具'
+  if (item.kind === 'food') return '小零食'
+  return item.species ? '领养' : '宠物用品'
+}
+
+/** 是否已拥有。食物和玩具是消耗品，永远可以再买 */
+function isOwned(save: SaveData, item: Item): boolean {
+  if (item.kind === 'food') return false
+  if (item.kind === 'wear') return save.wardrobe.owned.includes(item.id)
+  if (item.kind === 'furniture') return (save.room?.owned ?? []).includes(item.id)
+  if (item.kind === 'pet' && item.species) return save.pet?.species === item.species
+  return (save.pet?.owned ?? []).includes(item.id)
+}
+
+/** 十六进制色转 rgba，用作占位图的柔和底色 */
+function tint(hex: string, alpha: number): string {
+  const raw = hex.replace('#', '')
+  const full = raw.length === 3 ? raw.split('').map((c) => c + c).join('') : raw
+  const n = Number.parseInt(full, 16)
+  if (full.length !== 6 || Number.isNaN(n)) return `rgba(238, 177, 46, ${alpha})`
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`
+}
+
+export default function Shop() {
+  const { state, dispatch } = useGame()
+  const shop = state.shopId ? SHOPS[state.shopId] : undefined
+  const items = shop ? shopItems(shop.id) : []
+  const coins = state.save.player.coins
+
+  return (
+    <div className="screen shop-screen">
+      <header className="shop-topbar">
+        <button
+          type="button"
+          className="btn btn--ghost btn--sm shop-back"
+          onClick={() => dispatch({ type: 'go', scene: 'town' })}
+        >
+          <span aria-hidden="true">←</span> 返回小镇
+        </button>
+
+        <div className="shop-heading">
+          <span className="shop-heading-icon" aria-hidden="true">
+            {shop ? <Icon name={SHOP_ICON[shop.id] ?? 'star'} size={30} /> : '🏪'}
+          </span>
+          <div className="shop-heading-text">
+            <h1>{shop?.name ?? '商店'}</h1>
+            <p>{shop?.desc ?? '店主正在打瞌睡'}</p>
+          </div>
+        </div>
+
+        <span className="pill">
+          <Icon name="coin" size={18} /> <b>{coins}</b>
+        </span>
+      </header>
+
+      <div className="shop-body">
+        {items.length === 0 ? (
+          <div className="shop-empty panel">
+            <span aria-hidden="true">🧺</span>
+            <p>这家店今天没有开</p>
+          </div>
+        ) : (
+          <div className="shop-grid">
+            {items.map((item, index) => {
+              const owned = isOwned(state.save, item)
+              const poor = !owned && coins < item.price
+              return (
+                <article
+                  key={item.id}
+                  className={`shop-card${owned ? ' is-owned' : ''}`}
+                  style={{ animationDelay: `${index * 26}ms` }}
+                >
+                  {owned && <span className="shop-badge">{item.species ? '已领养' : '已拥有'}</span>}
+
+                  <div
+                    className={`shop-thumb${
+                      item.image ? (item.kind === 'wear' ? ' shop-thumb--outfit' : ' shop-thumb--item') : ''
+                    }`}
+                    style={{ background: tint(item.color, 0.2), borderColor: tint(item.color, 0.45) }}
+                  >
+                    {item.image ? (
+                      <img src={`${import.meta.env.BASE_URL}${item.image}`} alt="" loading="lazy" />
+                    ) : (
+                      <span className="shop-thumb-emoji" aria-hidden="true">
+                        {item.icon}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="shop-card-head">
+                    <h2 className="shop-card-name">{item.name}</h2>
+                    <span className="shop-card-tag">{kindTag(item)}</span>
+                  </div>
+                  <p className="shop-card-desc">{item.desc}</p>
+
+                  <div className="shop-card-foot">
+                    <span className="shop-price">
+                      <Icon name="coin" size={15} />
+                      <b>{item.price}</b>
+                    </span>
+                    <button
+                      type="button"
+                      className="btn btn--sm btn--primary shop-buy"
+                      disabled={owned || poor}
+                      onClick={() => dispatch({ type: 'buy', itemId: item.id })}
+                    >
+                      {owned ? (item.species ? '已领养' : '已拥有') : poor ? '金币不够' : item.species ? '领养' : '买下'}
+                    </button>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

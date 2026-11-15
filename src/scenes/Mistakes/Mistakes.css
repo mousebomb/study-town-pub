@@ -1,0 +1,147 @@
+/* ===== 错题本 ===== */
+.mistakes-screen {
+  gap: 10px;
+}
+
+.mistakes-title {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+}
+
+.mistakes-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.mistakes-empty {
+  margin: auto;
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.mistakes-empty span {
+  font-size: 40px;
+}
+
+.mistakes-empty p {
+  margin: 0;
+}
+
+.mistakes-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mistakes-count {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.mistakes-count b {
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.mistakes-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 4px 4px 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mistakes-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+.mistakes-index {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fdf1dc;
+  color: var(--gold-deep);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.mistakes-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.mistakes-stem {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.mistakes-answer {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mistakes-answer b {
+  color: var(--green-deep);
+  font-size: 15px;
+}
+
+.mistakes-tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f4ede0;
+  color: #8b7f6d;
+  font-size: 12px;
+}
+
+.mistakes-times {
+  flex: none;
+  font-size: 13px;
+  color: var(--muted);
+  align-self: center;
+}
+
+.mistakes-times b {
+  color: var(--rose);
+  font-size: 16px;
+}
+
+.mistakes-hint {
+  flex: none;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}

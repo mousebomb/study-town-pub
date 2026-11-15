@@ -1,0 +1,427 @@
+[
+  {
+    "slug": "map/ground-grass",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一块方形草地地块，浅绿色，细密草纹，俯视 2.5D 斜角，边缘自然不规则，纯白背景，单个地块",
+      "negative_prompt": "多余物件, 建筑, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 1001
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/ground-stone",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一块方形石板路地块，浅米灰色石板拼接，缝隙自然，俯视 2.5D 斜角，纯白背景，单个地块",
+      "negative_prompt": "草地, 建筑, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 1002
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/ground-water",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一块方形浅水池塘地块，淡蓝色水面，细小波纹，俯视 2.5D 斜角，纯白背景",
+      "negative_prompt": "草地, 建筑, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 1003
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/building-home",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一栋温馨的小房子，米白色墙，浅棕木门，红色斜屋顶，窗台有小花盆，2.5D 斜俯视视角，正面朝向画面下方，纯白背景，单个建筑",
+      "negative_prompt": "人物, 汽车, 文字, 阴影投射到背景",
+      "width": 768,
+      "height": 768,
+      "steps": 8,
+      "cfg": 1.0,
+      "seed": 2001
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/building-shop-basic",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一栋小巧的两层服装店，粉白色外墙，橱窗里挂着裙子，门前有遮阳棚和盆栽，2.5D 斜俯视视角，正面朝向画面下方，纯白背景，单个建筑",
+      "negative_prompt": "人物, 文字, 招牌文字, 阴影投射到背景",
+      "width": 768,
+      "height": 768,
+      "steps": 8,
+      "cfg": 1.0,
+      "seed": 2002
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/building-shop-star",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一栋精致的高级服装店，淡紫色外墙，金色装饰线条，屋顶有星星装饰，橱窗发光，2.5D 斜俯视视角，正面朝向画面下方，纯白背景，单个建筑",
+      "negative_prompt": "人物, 文字, 招牌文字, 阴影投射到背景",
+      "width": 768,
+      "height": 768,
+      "steps": 8,
+      "cfg": 1.0,
+      "seed": 2003
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/building-school",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一栋小小的两层学校建筑，浅砖红色墙，白色窗框，门前有旗杆，2.5D 斜俯视视角，正面朝向画面下方，纯白背景，单个建筑",
+      "negative_prompt": "人物, 文字, 招牌文字, 阴影投射到背景",
+      "width": 768,
+      "height": 768,
+      "steps": 8,
+      "cfg": 1.0,
+      "seed": 2004
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/building-park-gate",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 256,
+    "params": {
+      "prompt": "公园入口的木质拱门，缠着绿色藤蔓和小花，2.5D 斜俯视视角，正面朝向画面下方，纯白背景",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 2005
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/building-fountain",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一座圆形小喷泉，浅灰色石台，中间有小水柱，水面淡蓝色，2.5D 斜俯视视角，纯白背景，单个建筑",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 2006
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/tree-01",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一棵圆润的樱花树，粉色花冠，深棕色树干，2.5D 斜俯视视角，纯白背景，单个树",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 3001
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/tree-02",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 256,
+    "params": {
+      "prompt": "一棵高大的常绿树，深绿色伞状树冠，粗壮树干，2.5D 斜俯视视角，纯白背景，单个树",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 3002
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/bush-01",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一丛低矮的圆形灌木，浅绿带黄边，2.5D 斜俯视视角，纯白背景",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 3003
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/flower-01",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一小簇混色野花，白色、粉色和黄色的小花，2.5D 斜俯视视角，纯白背景",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 3004
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/lamp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一盏复古街灯，深绿色灯柱，暖黄色灯罩，2.5D 斜俯视视角，纯白背景",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 3005
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/bench",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一张木质公园长椅，浅棕色木条，深色铁脚，2.5D 斜俯视视角，纯白背景",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 3006
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/signpost",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一个木质路牌，两块指方向的木牌，无文字，2.5D 斜俯视视角，纯白背景",
+      "negative_prompt": "人物, 文字, 字母, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 3007
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/postbox",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 160,
+    "params": {
+      "prompt": "一个红色圆顶邮筒，复古造型，2.5D 斜俯视视角，纯白背景",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 3008
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/town-center",
+    "capability": "image.txt2img",
+    "variant": "qwen-image-aio",
+    "outWidth": 1024,
+    "params": {
+      "prompt": "一座童话小镇的全景插画，绿色草坡，几栋小房子，一条小溪，远处有山和云，天空淡蓝偏暖，构图开阔，没有人物，没有文字",
+      "negative_prompt": "人物, 文字, 招牌, 水印",
+      "width": 1024,
+      "height": 1024,
+      "steps": 10,
+      "cfg": 1.0,
+      "seed": 4001
+    },
+    "matting": false
+  },
+  {
+    "slug": "map/building-pet-shop",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 192,
+    "params": {
+      "prompt": "一间可爱的宠物店，浅橙色外墙，门口有猫爪图案的招牌（不要文字），橱窗里放着猫窝，2.5D 斜俯视视角，纯白背景，单个建筑",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 768,
+      "height": 768,
+      "steps": 8,
+      "seed": 2011
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/building-furniture",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 192,
+    "params": {
+      "prompt": "一间温馨的家具店，原木色外墙，橱窗里摆着一把椅子和一盏台灯，2.5D 斜俯视视角，纯白背景，单个建筑",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 768,
+      "height": 768,
+      "steps": 8,
+      "seed": 2012
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/icon-castle",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 192,
+    "params": {
+      "prompt": "一座小型的童话石头城堡，尖顶塔楼，白色和浅灰色石墙，蓝色屋顶，2.5D 斜俯视视角，纯白背景，单个建筑",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8001
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/icon-forest",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 192,
+    "params": {
+      "prompt": "一小片松树林，三棵高低不同的松树，深浅绿色层次分明，2.5D 斜俯视视角，纯白背景",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8002
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/icon-factory",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 192,
+    "params": {
+      "prompt": "一座小工厂，浅灰色厂房，红色砖砌烟囱，屋顶有齿轮装饰，2.5D 斜俯视视角，纯白背景，单个建筑",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8003
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/icon-arena",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 192,
+    "params": {
+      "prompt": "一面木质圆盾，盾前交叉放着两把木剑，红棕配色，2.5D 斜视角，纯白背景，单个物品",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8104
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/icon-maze",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 192,
+    "params": {
+      "prompt": "一个复古指南针，圆形黄铜外壳，米白色表盘，红色指针指向右上，2.5D 视角，纯白背景，单个物品",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8105
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/icon-windmill",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 192,
+    "params": {
+      "prompt": "一座彩色的风车，白色塔身，红白相间的叶片，2.5D 斜俯视视角，纯白背景",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8006
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/icon-rainbow",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 192,
+    "params": {
+      "prompt": "一道小彩虹，颜色柔和，底部有两朵白云，2.5D 视角，纯白背景",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8007
+    },
+    "matting": true
+  },
+  {
+    "slug": "map/icon-fire",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "outWidth": 192,
+    "params": {
+      "prompt": "一团卡通风格的营火，橙红色火焰，底部有几块木柴，2.5D 视角，纯白背景",
+      "negative_prompt": "人物, 文字, 阴影投射到背景",
+      "width": 512,
+      "height": 512,
+      "steps": 8,
+      "seed": 8008
+    },
+    "matting": true
+  }
+]
