@@ -2,11 +2,31 @@
 
 给小学生玩的养成系小镇棋盘游戏，题库是小学四年级上册数学。
 
+![小镇全景](./docs/screenshots/town.webp)
+
 掷骰子走格子 → 答数学题赚金币 → 商店买衣服 / 宠物用品 / 家具 → 在试衣间和房间里看到自己的积累。
 
 - 在线试玩：<https://mousebomb.github.io/study-town-pub/>
 - 美术与生图管线：[`docs/art.md`](./docs/art.md)
 - 许可：[AGPL-3.0](./LICENSE)
+
+## 界面一览
+
+| 答题 | 结算 |
+| --- | --- |
+| ![答题](./docs/screenshots/quiz.webp) | ![结算](./docs/screenshots/result.webp) |
+
+| 商店 | 试衣间 |
+| --- | --- |
+| ![商店](./docs/screenshots/shop.webp) | ![试衣间](./docs/screenshots/wardrobe.webp) |
+
+| 宠物屋 | 我的房间 |
+| --- | --- |
+| ![宠物屋](./docs/screenshots/pet.webp) | ![我的房间](./docs/screenshots/room.webp) |
+
+<p align="center">
+  <img src="./docs/screenshots/mistakes.webp" alt="错题本" width="49%">
+</p>
 
 ## 技术栈
 
