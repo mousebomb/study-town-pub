@@ -1,166 +1,36 @@
-/* ===== 我的房间 ===== */
+/* ===== 我的房间（等角地图 + 拖拽摆放） ===== */
 .room-title {
   margin: 0;
   font-size: 20px;
   letter-spacing: 0.06em;
 }
 
+/* 舞台只负责量尺寸和居中，真正的房间由 IsoMap 画 */
 .room-stage {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-}
-
-.room-floor {
   position: relative;
   flex: 1;
   min-height: 0;
-  display: grid;
-  place-items: center;
-  padding: 14px;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 100% at 50% 0%, #fff6e8 0%, transparent 55%),
-    linear-gradient(180deg, #fdf6ea, #f5e8d4);
-}
-
-/* ---------- 地板网格 ---------- */
-.room-grid {
-  position: relative;
-  /* 宽高都受视口高度约束，保证 5:4 的网格在 1024×768 下也不会被裁掉 */
-  width: min(760px, 100%, calc((100dvh - 200px) * 1.25));
-  max-height: 100%;
-  aspect-ratio: 5 / 4;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  padding: 8px;
-  border-radius: 18px;
-  background-color: #f1dcbd;
-  background-image:
-    repeating-linear-gradient(0deg, rgba(176, 133, 87, 0.18) 0 1px, transparent 1px 25%),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 20%),
-    linear-gradient(90deg, #f3dfc2, #eed5b3 50%, #f3dfc2);
-  box-shadow:
-    inset 0 0 0 4px rgba(255, 255, 255, 0.55),
-    inset 0 0 0 5px rgba(201, 162, 122, 0.28),
-    var(--shadow-sm);
-}
-
-.room-cell {
-  border-radius: 10px;
-  transition:
-    background 0.12s ease,
-    border-color 0.12s ease;
-}
-
-/* 布置模式：格子辅助线 */
-.room-cell--grid {
-  border: 1px dashed rgba(160, 125, 80, 0.38);
-  background: rgba(255, 253, 248, 0.2);
-}
-
-.room-cell--grid:hover {
-  background: rgba(255, 253, 248, 0.45);
-}
-
-.room-cell.is-ok {
-  border-color: rgba(111, 157, 79, 0.8);
-  background: rgba(143, 188, 109, 0.45);
-}
-
-.room-cell.is-bad {
-  border-color: rgba(201, 90, 115, 0.7);
-  background: rgba(233, 138, 160, 0.4);
-}
-
-/* ---------- 家具 ---------- */
-.room-item {
-  position: relative;
-  z-index: 2;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-width: 0;
-  padding: 4px;
-  border: 2px solid transparent;
-  border-radius: 14px;
-  font: inherit;
-  color: #40352a;
-  cursor: default;
+  padding: 10px 14px;
   overflow: hidden;
-  box-shadow:
-    0 3px 8px rgba(120, 96, 60, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.62);
-  transition:
-    transform 0.14s ease,
-    box-shadow 0.14s ease,
-    filter 0.14s ease;
+  border-radius: var(--radius);
+  background: radial-gradient(120% 90% at 50% 0%, #fff7ea 0%, rgba(255, 247, 234, 0) 70%);
 }
 
-.room-item:disabled {
-  opacity: 1;
-}
-
-.room-item__icon {
-  font-size: clamp(22px, 4.4vh, 40px);
-  line-height: 1;
-  filter: drop-shadow(0 2px 2px rgba(120, 96, 60, 0.2));
-}
-
-/* 家具生图：一格的家具要占满大半个格子，太小会显得房间空 */
-.room-item__icon img {
-  width: 2em;
-  height: 2em;
-  object-fit: contain;
-}
-
-.room-item__name {
-  max-width: 100%;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: 0.84;
-}
-
-.room-item--small .room-item__name {
-  font-size: 11px;
-}
-
-/* 布置模式：可点击收起 */
-.room-item--editable {
-  cursor: pointer;
-}
-
-.room-item--editable:hover {
-  transform: translateY(-2px);
-  filter: saturate(1.08);
-  box-shadow: 0 7px 16px rgba(120, 96, 60, 0.26);
-}
-
-.room-item--editable::after {
-  content: '✕';
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  color: rgba(61, 52, 40, 0.45);
-  opacity: 0;
-  transition: opacity 0.12s ease;
-}
-
-.room-item--editable:hover::after {
-  opacity: 1;
+/*
+ * 这层按「缩放后的视觉尺寸」撑开：IsoMap 的布局盒仍是 512×377.6 的逻辑尺寸，
+ * 靠 transform-origin: top center 缩放，所以必须先给出准确的落脚尺寸才能真正居中。
+ */
+.room-stage__fit {
+  flex: none;
+  display: flex;
+  justify-content: center;
 }
 
 /* 没有房间数据时的引导 */
-.room-floor__empty {
+.room-empty {
   position: absolute;
   inset: 0;
   z-index: 3;
@@ -170,14 +40,19 @@
   justify-content: center;
   gap: 10px;
   text-align: center;
-  background: radial-gradient(58% 48% at 50% 50%, rgba(255, 253, 248, 0.92), rgba(255, 253, 248, 0.2) 72%, transparent);
+  background: radial-gradient(
+    58% 48% at 50% 50%,
+    rgba(255, 253, 248, 0.92),
+    rgba(255, 253, 248, 0.2) 72%,
+    transparent
+  );
 }
 
-.room-floor__empty b {
+.room-empty b {
   font-size: 20px;
 }
 
-.room-floor__empty p {
+.room-empty p {
   margin: 0;
   font-size: 14px;
   color: var(--muted);
@@ -239,6 +114,12 @@
   text-overflow: ellipsis;
 }
 
+/* 旋转 / 收起：只有布置模式才出现 */
+.room-bar__actions {
+  display: flex;
+  gap: 8px;
+}
+
 .room-bar__list {
   display: flex;
   gap: 8px;
@@ -254,6 +135,7 @@
   color: var(--muted);
 }
 
+/* 仓库卡片本身就是拖拽把手，所以关掉浏览器的滚动与选中 */
 .room-storage {
   flex: none;
   display: flex;
@@ -265,8 +147,11 @@
   background: var(--paper);
   font: inherit;
   color: inherit;
-  cursor: pointer;
+  cursor: grab;
   white-space: nowrap;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   transition:
     transform 0.12s ease,
     box-shadow 0.12s ease,
@@ -278,25 +163,33 @@
   box-shadow: var(--shadow-sm);
 }
 
+.room-storage:active {
+  cursor: grabbing;
+}
+
 .room-storage.is-selected {
   border-color: var(--gold);
   background: linear-gradient(180deg, #fff9e9, #fdf0cf);
   box-shadow: inset 0 0 0 1px var(--gold);
 }
 
+/* 缩略图直接用房间里的等角素材，孩子一眼能认出来是哪件 */
 .room-storage__icon {
-  width: 36px;
-  height: 36px;
+  flex: none;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border-radius: 10px;
-  font-size: 20px;
+  background: var(--cream);
+  overflow: hidden;
 }
 
 .room-storage__icon img {
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  pointer-events: none;
 }
 
 .room-storage__meta {
@@ -317,26 +210,7 @@
 /* ---------- 窄屏 ---------- */
 @media (max-width: 720px) {
   .room-stage {
-    align-items: center;
-  }
-
-  .room-floor {
-    flex: none;
-    width: 100%;
-    padding: 8px;
-  }
-
-  .room-grid {
-    gap: 4px;
-    padding: 5px;
-  }
-
-  .room-item__name {
-    font-size: 11px;
-  }
-
-  .room-item--small .room-item__name {
-    font-size: 10px;
+    padding: 6px 8px;
   }
 
   .room-bar {
@@ -354,4 +228,65 @@
   .room-bar__head .spacer {
     display: none;
   }
+
+  .room-storage__icon {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* ---------- 材质切换（地面 / 墙纸） ---------- */
+
+.room-surfaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.room-surface-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.room-surface-label {
+  color: var(--muted);
+  font-size: 12px;
+  flex: none;
+}
+
+.room-surface-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.room-surface {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 12px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.room-surface.is-active {
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 2px rgba(238, 177, 46, 0.28);
+}
+
+/* 色块就是这套材质的主色，比写名字更快认出来 */
+.room-surface__chip {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(120, 96, 62, 0.22);
 }

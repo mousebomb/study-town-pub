@@ -45,6 +45,7 @@ npm run build        # 产物在 dist/
 npm run preview      # 按构建产物预览，路径与线上一致
 npm run typecheck    # 类型检查
 npm run test:gen     # 题库生成器批量校验（默认每个生成器 500 轮）
+npm run test:iso     # 等角引擎的投影 / 反投影 / 占地图校验
 ```
 
 ## 目录结构
@@ -59,7 +60,8 @@ src/
 │   ├── economy.ts     全部金币数值
 │   ├── items.ts       商品目录
 │   ├── pet.ts         宠物状态衰减与效果
-│   ├── room.ts        房间摆放规则
+│   ├── room.ts        房间摆放规则（地面格 + 墙面两套坐标）
+│   ├── iso/          通用等角地图引擎：投影、地板、两面后墙
 │   ├── audio.ts       鼓励语音
 │   └── push.ts        答题结算推送到飞书（可选）
 ├── content/         四年级题库（换学年时整体替换这一层）
@@ -78,6 +80,18 @@ src/
 - 存档键 `studyTown.save.v1`，写盘有 500ms 防抖；改结构时必须同步 `save.ts` 的 `sanitize()`
 - 题目全部由生成器现场产出，不是固定题库
 - 场景各自带一个 CSS 文件，类名加场景前缀，避免互相污染
+- 房间是等角（2:1）房间：一格 = 0.6 米，地面和墙纸按样式参数现画 SVG，换配色不需要出素材
+
+## 等角房间
+
+`src/game/iso/` 是通用等角引擎，不认识任何具体家具，房间只是它的第一个使用者。
+
+- 所有比例取自 `config.ts`：格子 64 逻辑像素、斜率 0.5、一格 0.6 米、层高 2.7 米
+- 家具在 `items.ts` 里用 `iso: { image, w, d, layer, scale }` 描述占地与图层
+- 墙面件不占地面格，用 `wall: 'back' | 'side'` 加沿墙坐标，判定在 `room.ts` 的 `canPlaceOnWall`
+- 遮挡靠 DOM 顺序，深度键是占地矩形的前缘；地板 / 墙面是引擎现画，家具是 WebP 图
+
+`npm run test:iso` 覆盖投影、反投影、占地图与镜像规则。
 
 ## 题库
 
@@ -108,13 +122,16 @@ npm run test:gen     # 每个生成器 500 轮，字段完整 / 答案非空 / �
 
 ## 美术
 
-素材由 [mbai-platform](https://github.com/mousebomb/mbai-platform)（局域网 `192.168.50.8:8000`）生成，管线与 prompt 见 [docs/art.md](./docs/art.md)。
+角色、地图、宠物、UI 由 [mbai-platform](https://github.com/mousebomb/mbai-platform)（局域网 `192.168.50.8:8000`）生成，管线与 prompt 见 [docs/art.md](./docs/art.md)。
 
-- 角色：9 套整身立绘（校服 + 8 套换装），`public/assets/outfit/*.webp`
+- 角色：整身立绘（校服 + 换装），`public/assets/outfit/*.webp`
 - 地图：建筑、地面、点缀、中央小镇全景，`public/assets/map/*.webp`
-- 宠物：猫 / 狗各一张，`public/assets/pet/*.webp`
+- 宠物：猫 / 狗，`public/assets/pet/*.webp`
 - UI：金币、星星、骰子、宝箱、锁，`public/assets/ui/*.webp`
-- 家具和宠物用品暂时还是 emoji，没有生图
+- 房间家具：`public/assets/iso/*.webp`，另一条管线——Blender 按米建白膜 →
+  GPT-Image 图生图（4×2 图集一次出 8 件）→ 按格子切分、抠底、描边，
+  几何源在 `tools/blender/atlas_models.py`，来源说明见 `public/assets/iso/CREDITS.md`
+- 地板和墙纸不是图片，引擎按样式参数现画 SVG
 
 原始 PNG 在 `assets-src/`（已 gitignore），每张图的 prompt / seed / jobId 记在 `assets-manifest.json`，可原样重生成。没有搭 mbai-platform 也能玩，只是跑不了 `npm run gen`。
 

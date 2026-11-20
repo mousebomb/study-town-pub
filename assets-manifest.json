@@ -1344,6 +1344,24 @@
     "note": "",
     "trim": true
   },
+  "ui/lock-big": {
+    "src": "assets-src/ui/lock.png",
+    "out": "public/assets/ui/lock-big.webp",
+    "capability": "image.txt2img",
+    "variant": "z-image-turbo",
+    "prompt": "日系绘本童话风，柔和手绘水彩质感，低饱和暖色调，圆润线条，明亮自然光，儿童向，干净背景，无文字，无水印\n一把小巧的铜色挂锁，闭合状态，圆润造型，2.5D 视角，纯白背景",
+    "negative": "",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 7005,
+    "jobId": "job_c0e667d264ae",
+    "outWidth": 384,
+    "matting": true,
+    "note": "商店「买不起」缩略图正中盖的大锁，复用同一张原图另出一版大尺寸",
+    "trim": true
+  },
   "ui/nav-mistakes": {
     "src": "assets-src/ui/nav-mistakes.png",
     "out": "public/assets/ui/nav-mistakes.webp",
@@ -1451,5 +1469,45 @@
     "matting": true,
     "note": "",
     "trim": true
+  },
+  "wall/furn-wall-art": {
+    "slug": "wall/furn-wall-art",
+    "src": "assets-src/wall/ref-furn-wall-art.png",
+    "out": "assets-src/wall/gen-furn-wall-art.png",
+    "capability": "image.generation",
+    "variant": "image-2.6-sunburst",
+    "resolution": "2K",
+    "aspect": "4:3",
+    "prompt": "参考图是一张示意图：儿童房墙上一幅横向长方形的金色挂画，正面平视、无透视。请严格照它的构图和比例重绘，外形不要改：画框是横放的长方形，宽约为高的 1.7 倍，框条有柔和的波浪雕花，框顶正中有一小段金色挂绳和一个小环。画芯是深蓝夜空，中间一弯奶黄色月牙，周围散落几颗小星星，底部是一道深蓝色的小山丘和两三栋亮着窗户的小房子剪影。\n细化要求：金色画框是手绘水彩的哑光浅金，边缘带细描边和柔和高光；画芯是水彩晕染的夜空，颜色通透不脏。\n画风：日系绘本童话风，柔和手绘水彩质感，笔触圆润温柔，儿童向。\n整幅挂画完整地落在画面正中、四周留出空白，不要被画面边缘切到。画面里只有这幅挂画：不要墙壁、不要房间、不要地板、不要投影、不要光晕、不要玻璃反光、不要文字、不要水印，纯白背景。不要照片写实，不要3D渲染，不要金属高光。"
+  },
+  "wall/furn-wall-door": {
+    "slug": "wall/furn-wall-door",
+    "src": "assets-src/wall/ref-furn-wall-door.png",
+    "out": "assets-src/wall/gen-furn-wall-door.png",
+    "capability": "image.generation",
+    "variant": "image-2.6-sunburst",
+    "resolution": "2K",
+    "aspect": "3:4",
+    "prompt": "参考图是一张示意图：儿童房的一扇奶白色拱形门，正面平视、无透视。请严格照它的构图和比例重绘，外形不要改：门洞上沿是半圆拱、下半是长方形；门板上有两块内凹的门芯板，上面一块是拱顶长方形、下面一块是方形，右侧中间有一个金色小圆把手；门外套是一圈金色雕花门框，拱顶正中有一小块雕花。\n细化要求：奶油白木质门板带柔和的手绘木纹和描边，门芯凹板有柔和的内凹阴影，门框雕花细腻，把手是暖暖的浅金色。\n画风：日系绘本童话风，柔和手绘水彩质感，低饱和奶油白 + 浅木色 + 淡金色，笔触圆润温柔，儿童向。\n整扇门完整地落在画面正中、四周留出空白，不要被画面边缘切到。画面里只有这扇门：不要墙壁、不要房间、不要地板、不要投影、不要光晕、不要文字、不要水印，纯白背景。不要照片写实，不要3D渲染，不要金属高光。"
+  },
+  "wall/furn-wall-lamp": {
+    "slug": "wall/furn-wall-lamp",
+    "src": "assets-src/wall/ref-furn-wall-lamp.png",
+    "out": "assets-src/wall/gen-furn-wall-lamp.png",
+    "capability": "image.generation",
+    "variant": "image-2.6-sunburst",
+    "resolution": "2K",
+    "aspect": "1:1",
+    "prompt": "参考图是一张示意图，请严格照它的外形和比例重绘成一盏**薄薄的贴墙壁灯**：下方是一块竖直的圆角矩形背板（贴着墙面，没有厚度），背板上方盖着一个**半圆形的奶白色灯罩**——半圆的平边朝下、弧朝上，就像一把撑在墙上的小伞，灯罩也是平贴墙面的薄片，不朝外伸出来；罩面上从下往上透出暖暖的淡黄色光，半圆正中有一粒小金色圆饰。\n视角：从斜上方俯视这面墙，所以只能看到朝向我们的正面，**看不到任何朝下的开口、灯罩内壁和灯罩底部**，画面里不存在立体圆锥和立体球形。\n细化要求：奶白背板带一圈金色细边和细腻的手绘描线，半圆罩有柔和的布纹和光照渐变。\n画风：日系绘本童话风，柔和手绘水彩质感，低饱和奶油白 + 淡金色，笔触圆润温柔，儿童向。\n整盏壁灯完整地落在画面正中、四周留出充足空白，不要被画面边缘切到。画面里只有这盏壁灯：不要墙壁、不要房间、不要投影、不要外扩光晕、不要文字、不要水印，纯白背景。不要照片写实，不要3D渲染，不要立体透视，不要金属镜面高光。"
+  },
+  "wall/furn-wall-window": {
+    "slug": "wall/furn-wall-window",
+    "src": "assets-src/wall/ref-furn-wall-window.png",
+    "out": "assets-src/wall/gen-furn-wall-window.png",
+    "capability": "image.generation",
+    "variant": "image-2.6-sunburst",
+    "resolution": "2K",
+    "aspect": "3:4",
+    "prompt": "参考图是一张示意图：儿童房的一扇奶白色拱形窗，正面平视、无透视。请严格照它的构图和比例重绘，外形不要改：窗洞上沿是半圆拱、下半是长方形；窗框外侧有一圈细细的奶金色线脚；底部有一条向两侧伸出的奶白色窗台；窗洞左右各垂着一片半透明粉色纱帘，纱帘顶端略高于窗，向下收拢，中间系着一条粉色束带，纱帘外缘比窗框更宽。\n细化要求：奶白木质窗套带柔和的手绘描边，窗棂是一竖一横的十字，玻璃里是淡蓝渐变的天光和几朵软软的云，纱帘有柔软的褶皱和厚度。\n画风：日系绘本童话风，柔和手绘水彩质感，低饱和的奶油白 + 樱花粉 + 淡天空蓝，笔触圆润温柔，儿童向。\n整扇窗完整地落在画面正中、四周留出空白，不要被画面边缘切到。画面里只有这扇窗：不要墙壁、不要房间、不要地板、不要投影、不要光晕、不要文字、不要水印，纯白背景。不要照片写实，不要3D渲染，不要金属高光。"
   }
 }

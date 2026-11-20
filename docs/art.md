@@ -94,6 +94,28 @@ node tools/postprocess.mjs --all                # 全量
 3. 转 WebP，quality 82
 4. 写入 `public/assets/<分组>/<slug>.webp`
 
+### 4.3 等角房间家具（另一条管线，不走 mbai-platform）
+
+房间家具是**按米建白膜 → 图集生图 → 按格子切分**，几何和画风分开做。
+细节见 `AGENTS.md` 的「等角素材」一节，这里只列命令：
+
+```
+# 1) Blender 按米建白膜，4 列 × 2 行拼成一张图集
+Blender --background --python tools/blender/build-atlas.py -- assets-src/atlas/atlas.png 240 960
+
+# 2) 图集图生图（GPT-Image-2.6，需要环境变量 OEOAI_KEY），参考图压到 1K 再传
+node tools/gen-atlas.mjs --batch furnLux
+
+# 3) 按 4×2 固定网格裁切 → 抠底 → 描边 → public/assets/iso/*.webp
+python3 tools/blender/split-grid.py assets-src/atlas/atlas-lux.png public/assets/iso
+```
+
+墙面件（窗 / 门 / 挂画 / 壁灯）因为要烘焙成等角平行四边形，走另一条三件套：
+`tools/render-wall-art.mjs` → `tools/gen-wall-gpt.mjs` → `tools/composite-wall.mjs`。
+
+地板和墙面**不是图片**：`src/game/iso/FloorArt.tsx` / `WallArt.tsx` 用 SVG 现画，
+换配色只改 `items.ts` 里的 `FloorStyle` / `WallStyle`。
+
 ## 5. 角色换装（已改为整身立绘）
 
 ### 5.1 方案对比

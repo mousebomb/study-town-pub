@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "test:gen": "node tools/test-generators.mjs",
+    "test:iso": "node tools/test-iso.mjs",
     "gen": "node tools/gen.mjs",
     "assets": "node tools/postprocess.mjs --all"
   },

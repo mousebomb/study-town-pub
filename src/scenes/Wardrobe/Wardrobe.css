@@ -174,7 +174,16 @@
 }
 
 .wardrobe-card.is-locked {
-  opacity: 0.62;
+  opacity: 0.78;
+}
+
+/* 没买的套装：图糊一层薄雾，看得出风格、看不清款式，留点攒钱去买的期待。
+   再正中压一把大锁——光糊还能猜，挡住才真的想拥有。
+   用子选择器，别把锁一起糊了。 */
+.wardrobe-thumb.is-locked > img,
+.wardrobe-thumb.is-locked > span:not(.wardrobe-lock) {
+  filter: blur(3px) saturate(0.8);
+  transform: scale(1.06);
 }
 
 .wardrobe-thumb {
@@ -197,15 +206,26 @@
   font-size: 34px;
 }
 
+/* 锁盖在正中，配一圈柔白雾底；尺寸只能用 max-width/max-height，
+   grid/flex 里 img 的百分比 height 会退化成固有尺寸撑出容器（商店那边踩过）。 */
 .wardrobe-lock {
   position: absolute;
-  line-height: 0;
-  right: 4px;
-  bottom: 4px;
-  font-size: 13px;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 999px;
-  padding: 1px 5px;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: radial-gradient(62% 62% at 50% 50%, rgba(255, 253, 248, 0.8), rgba(255, 253, 248, 0) 100%);
+}
+
+.wardrobe-lock img {
+  width: auto;
+  height: auto;
+  max-width: 62%;
+  max-height: 62%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(120, 96, 60, 0.28));
 }
 
 .wardrobe-card-foot {
@@ -259,10 +279,4 @@
     grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
     gap: 8px;
   }
-}
-
-/* 锁是角标，不跟正文图标一起放大，否则盖住整张卡片 */
-.wardrobe-lock .icon-img {
-  width: 14px;
-  height: 14px;
 }

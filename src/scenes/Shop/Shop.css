@@ -137,8 +137,43 @@
   filter: drop-shadow(0 3px 3px rgba(120, 96, 60, 0.16));
 }
 
-/* 换装立绘：整身图，按头顶对齐，卡片里能看到脸和上半身 */
-.shop-thumb--outfit {
+/* 买不起的商品：缩略图糊一层薄雾，只留轮廓和颜色，吊着攒钱的念想。
+   用子选择器，别把下面那把锁一起糊了；模糊会让图片四周透出毛边，放大一点把毛边裁在容器外。 */
+.shop-thumb.is-poor > img,
+.shop-thumb.is-poor > .shop-thumb-emoji {
+  filter: blur(3px) saturate(0.8);
+  transform: scale(1.06);
+}
+
+/* 正中盖一把锁：模糊只让人「看不清」，压一把锁才让人「想拥有」。
+   底下那圈柔白是雾，锁落在雾里比直接压在花纹上更干净；不接指针，别挡购买按钮的悬浮态。
+   尺寸只能用 max-width / max-height：grid/flex 里 img 的百分比 height 会退化成 auto，
+   按 384px 固有尺寸撑出去被 overflow 裁掉（shop-thumb--item 踩过同一个坑）。
+   选择器必须带上 .shop-thumb 前缀（0,2,1）：下面 .shop-thumb--item img / --outfit img 的
+   max-width|max-height:100% 与本规则同特异性，写在后面就会把锁的尺寸覆盖回去——
+   之前 36% / 60% 都没生效，锁一直按满格渲染，就是这个原因。
+   53% 是用户定下来的：满格时约 91px，砍到它的六成 ≈ 54px。 */
+.shop-thumb .shop-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: radial-gradient(62% 62% at 50% 50%, rgba(255, 253, 248, 0.8), rgba(255, 253, 248, 0) 100%);
+}
+
+.shop-thumb .shop-lock img {
+  width: auto;
+  height: auto;
+  max-width: 53%;
+  max-height: 53%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 12px rgba(120, 96, 60, 0.3));
+}
+
+/* 换装立绘：整身图，按头顶对齐，卡片里能看到脸和上半身 */.shop-thumb--outfit {
   height: 132px;
 }
 
@@ -360,4 +395,42 @@
   .shop-price b {
     font-size: 15px;
   }
+}
+
+/* 家具店分区 tab：家具 / 墙面 / 地板墙纸 */
+.shop-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 20px 4px;
+}
+
+.shop-tab {
+  position: relative;
+  padding: 7px 18px 8px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink-soft, #7a6a58);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.shop-tab small {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.shop-tab:hover {
+  transform: translateY(-1px);
+}
+
+.shop-tab.is-active {
+  background: var(--cream, #fffaf2);
+  border-color: var(--gold, #e6c58a);
+  color: var(--ink, #4a3b2c);
+  box-shadow: 0 3px 0 rgba(201, 162, 92, 0.35);
 }

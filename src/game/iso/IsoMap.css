@@ -1,0 +1,180 @@
+/* ===== 等角地图渲染组件（iso- 前缀） ===== */
+
+.iso-stage {
+  position: relative;
+  /* 家具普遍比地板高，超出部分要能画出来，不能裁 */
+  overflow: visible;
+  transform: scale(var(--iso-scale, 1));
+  transform-origin: top center;
+  /* 拖拽靠指针事件算坐标，禁掉浏览器自己的滚动与选中 */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.iso-stage--editing {
+  cursor: crosshair;
+}
+
+.iso-svg {
+  display: block;
+}
+
+/* ---- 墙面 ----
+   配色全部来自 --iso-wall-* 变量（由 IsoMap 按材质注入），
+   结构固定：底色 → 护墙板 → 腰线 → 分格竖线 → 檐口 → 踢脚线 → 侧墙压暗 */
+
+.iso-wall {
+  fill: url(#iso-wall-grad);
+}
+
+/* 侧墙压暗：同一张墙纸，靠内侧的那面暗一档 */
+.iso-wall-shade {
+  fill: rgba(72, 54, 30, 0.07);
+}
+
+.iso-wainscot {
+  fill: var(--iso-wainscot);
+}
+
+/* 腰线：比护墙板亮一点，像一道细木条 */
+.iso-chair-rail {
+  fill: var(--iso-rail);
+}
+
+.iso-wall-seam {
+  stroke: var(--iso-wall-line);
+  stroke-width: 1.2;
+}
+
+/* 凹面板：外层一圈线脚 + 内层一圈，双层才像真的木作 */
+.iso-wall-panel {
+  fill: none;
+  stroke: var(--iso-wall-line);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+/* 墙根接触阴影：地板靠近墙的那圈压暗，物体才不会浮着 */
+.iso-floor-ao polygon {
+  fill: rgba(112, 82, 48, 0.12);
+}
+
+/* 顶部檐口：暖白压一道金线，和腰线呼应 */
+.iso-cornice {
+  fill: var(--iso-wall-a);
+}
+
+.iso-cornice-cap {
+  fill: var(--iso-rail);
+}
+
+/* 踢脚线：护墙板底下那一条要更深，否则和护墙板糊成一片，看着就像护墙板本身 */
+.iso-baseboard {
+  fill: rgba(120, 88, 56, 0.16);
+}
+
+/* 踢脚线顶部的一道金线 */
+.iso-baseboard-cap {
+  fill: var(--iso-rail);
+}
+
+/* ---- 地板 ---- */
+
+.iso-floor {
+  fill: url(#iso-floor-grad);
+}
+
+/* 隔行加深，地板才不是一张平色卡 */
+.iso-floor-band {
+  fill: var(--iso-floor-band);
+}
+
+.iso-plank-seam {
+  stroke: var(--iso-floor-line);
+  stroke-width: 0.8;
+}
+
+.iso-grid-line {
+  fill: none;
+  stroke: rgba(61, 52, 40, 0.16);
+  stroke-width: 1;
+}
+
+/* 选中态：金色描边比占地略大一圈，家具底座压不住才看得见 */
+.iso-selected {
+  fill: rgba(238, 177, 46, 0.2);
+  stroke: var(--gold-deep);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.iso-ghost-ok {
+  fill: rgba(143, 188, 109, 0.45);
+  stroke: var(--green-deep);
+  stroke-width: 2;
+}
+
+.iso-ghost-bad {
+  fill: rgba(233, 138, 160, 0.42);
+  stroke: var(--rose);
+  stroke-width: 2;
+}
+
+/* ---------- 精灵图 ---------- */
+
+/* 零尺寸容器，定位点就是占地中心的屏幕坐标 */
+.iso-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.iso-sprite__shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  /* 光从左上来，影子往右下让一点，比正下方的椭圆自然 */
+  transform: translate(-50%, -46%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(92, 66, 34, 0.42) 0%,
+    rgba(92, 66, 34, 0.24) 48%,
+    rgba(92, 66, 34, 0.08) 76%,
+    rgba(92, 66, 34, 0) 100%
+  );
+  filter: blur(3px);
+}
+
+.iso-sprite__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  /* 图心 = 模型底面中心，所以一律以中心对齐锚点 */
+  will-change: transform;
+}
+
+.iso-sprite--ghost .iso-sprite__img {
+  opacity: 0.6;
+}
+
+.iso-sprite--ghost .iso-sprite__shadow {
+  display: none;
+}
+
+/* 选中态：本体也带一层暖光，免得家具高过围墙时只剩脚下一圈金边 */
+.iso-sprite--selected .iso-sprite__img {
+  filter: drop-shadow(0 0 5px rgba(238, 177, 46, 0.9));
+}
+
+/* 布置模式下的占地图：半透明蓝，用来核对家具图片有没有落在自己的格子里 */
+.iso-footprint {
+  fill: rgba(74, 144, 226, 0.22);
+  stroke: rgba(40, 108, 190, 0.6);
+  stroke-width: 1.2;
+  pointer-events: none;
+}

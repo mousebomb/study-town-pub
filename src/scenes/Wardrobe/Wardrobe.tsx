@@ -93,15 +93,15 @@ export default function Wardrobe() {
                   aria-pressed={isOn}
                   aria-label={isOwned ? `换上「${item.name}」` : `去商店买「${item.name}」`}
                 >
-                  <div className="wardrobe-thumb" style={{ background: `${item.color}22` }}>
+                  <div className={`wardrobe-thumb${isOwned ? '' : ' is-locked'}`} style={{ background: `${item.color}22` }}>
                     {item.image ? (
                       <img src={assetUrl(item.image)} alt="" loading="lazy" />
                     ) : (
                       <span aria-hidden="true">{item.icon}</span>
                     )}
                     {!isOwned && (
-                      <span className="wardrobe-lock">
-                        <Icon name="lock" size={15} />
+                      <span className="wardrobe-lock" aria-hidden="true">
+                        <img src={assetUrl('assets/ui/lock-big.webp')} alt="" loading="lazy" />
                       </span>
                     )}
                   </div>

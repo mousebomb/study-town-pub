@@ -10,7 +10,7 @@ import type { PetSpecies, Question, QuizResult, SaveData, Scene, Slot } from './
 import { ECON } from './economy'
 import { getItem } from './items'
 import { applyItemEffect, tickPet } from './pet'
-import { canPlace, firstFreeSpot } from './room'
+import { canPlace, canPlaceOnWall, firstFreeSpot, firstFreeWallSpot, isWallItem } from './room'
 import { clearSave, defaultSave, loadSave, saveSave } from './save'
 
 /** 一次答题会话的静态配置，由棋盘的答题格给出 */
@@ -47,7 +47,8 @@ export type Action =
   | { type: 'adopt'; species: PetSpecies; name: string }
   | { type: 'usePetItem'; itemId: string }
   | { type: 'equipPet'; slot: 'outfit' | 'accessory'; itemId: string }
-  | { type: 'placeFurniture'; itemId: string; x: number; y: number }
+  | { type: 'placeFurniture'; itemId: string; x: number; y: number; rot?: number; wall?: 'back' | 'side' }
+  | { type: 'applySurface'; itemId: string }
   | { type: 'removeFurniture'; itemId: string }
   | { type: 'replaceSave'; data: SaveData }
   | { type: 'patchSave'; data: SaveData }
@@ -94,7 +95,8 @@ function grantExp(save: SaveData, exp: number): SaveData {
 function ownsItem(save: SaveData, itemId: string, kind: string): boolean {
   if (kind === 'food') return false
   if (kind === 'wear') return save.wardrobe.owned.includes(itemId)
-  if (kind === 'furniture') return (save.room?.owned ?? []).includes(itemId)
+  // 家具和房间材质都存在 room.owned 里
+  if (kind === 'furniture' || kind === 'surface') return (save.room?.owned ?? []).includes(itemId)
   return (save.pet?.owned ?? []).includes(itemId)
 }
 
@@ -200,9 +202,19 @@ function reducer(state: GameState, action: Action): GameState {
           // 衣服买了立刻穿上，省一步操作
           equipped: item.slot ? { ...next.wardrobe.equipped, [item.slot]: item.id } : next.wardrobe.equipped,
         }
+      } else if (item.kind === 'surface') {
+        // 材质买完就直接换上，不占 layout
+        const room = next.room ?? { owned: [], layout: [] }
+        next.room = {
+          ...room,
+          owned: [...room.owned, item.id],
+          floor: item.surface?.target === 'floor' ? item.id : room.floor,
+          wallpaper: item.surface?.target === 'wall' ? item.id : room.wallpaper,
+        }
       } else if (item.kind === 'furniture') {
         const room = next.room ?? { owned: [], layout: [] }
-        const spot = firstFreeSpot(room, item.id)
+        // 墙面件挂墙，地面件找空格；两种都可能找不到，那就先只进仓库
+        const spot = isWallItem(item.id) ? firstFreeWallSpot(room, item.id) : firstFreeSpot(room, item.id)
         next.room = {
           owned: [...room.owned, item.id],
           layout: spot ? [...room.layout, spot] : room.layout,
@@ -293,7 +305,24 @@ function reducer(state: GameState, action: Action): GameState {
 
     case 'placeFurniture': {
       const room = state.save.room
-      if (!room || !canPlace(room, action.itemId, action.x, action.y)) {
+      const rot = action.rot ?? 0
+      if (!room) return { ...state, toast: '这里放不下' }
+      // 墙面件走墙面判定：位置是沿墙起点，不占地面
+      if (action.wall) {
+        if (!canPlaceOnWall(room, action.itemId, action.wall, action.x)) return { ...state, toast: '这里放不下' }
+        const layout = room.layout.filter((p) => p.itemId !== action.itemId)
+        return {
+          ...state,
+          save: {
+            ...state.save,
+            room: {
+              ...room,
+              layout: [...layout, { itemId: action.itemId, x: action.x, y: 0, rot, wall: action.wall }],
+            },
+          },
+        }
+      }
+      if (!canPlace(room, action.itemId, action.x, action.y, rot)) {
         return { ...state, toast: '这里放不下' }
       }
       const layout = room.layout.filter((p) => p.itemId !== action.itemId)
@@ -301,9 +330,22 @@ function reducer(state: GameState, action: Action): GameState {
         ...state,
         save: {
           ...state.save,
-          room: { ...room, layout: [...layout, { itemId: action.itemId, x: action.x, y: action.y }] },
+          room: { ...room, layout: [...layout, { itemId: action.itemId, x: action.x, y: action.y, rot }] },
         },
       }
+    }
+
+    case 'applySurface': {
+      const room = state.save.room
+      if (!room || !room.owned.includes(action.itemId)) return state
+      const item = getItem(action.itemId)
+      if (item?.surface?.target === 'floor') {
+        return { ...state, save: { ...state.save, room: { ...room, floor: action.itemId } } }
+      }
+      if (item?.surface?.target === 'wall') {
+        return { ...state, save: { ...state.save, room: { ...room, wallpaper: action.itemId } } }
+      }
+      return state
     }
 
     case 'removeFurniture': {
