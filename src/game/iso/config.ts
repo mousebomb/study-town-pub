@@ -44,13 +44,13 @@ export const WALL_H = CEILING_M * PX_PER_M
  */
 export const ATLAS_FRAME_M = 4.0
 
-/** 图集每格的像素边长（tools/blender/split-atlas.py 的 cell 参数） */
+/** 图集每格的像素边长（tools/blender/split-grid.py 的 cell 参数） */
 export const ATLAS_CELL_PX = 720
 
 /**
  * 位图家具的显示缩放。
- * 一张 720px 的图覆盖 3.2 米，所以缩到 3.2 × 32 = 102.4 逻辑像素。
- * 所有家具共用这一个值——这正是「一格一米」带来的好处：不用再逐件调 scale。
+ * 一张 720px 的图覆盖 4 米，所以缩到 4 × PX_PER_M ≈ 213 逻辑像素。
+ * 所有家具共用这一个值，不用再逐件调 scale。
  */
 export const SPRITE_SCALE = (ATLAS_FRAME_M * PX_PER_M) / ATLAS_CELL_PX
 

@@ -1,4 +1,10 @@
-import type { Item, PetState } from './types'
+import type { Item, PetSpecies, PetState } from './types'
+
+/** 宠物品种的展示信息：宠物屋和主界面合照共用 */
+export const PET_SPECIES: Record<PetSpecies, { label: string; emoji: string; image: string }> = {
+  cat: { label: '布偶猫', emoji: '🐱', image: 'assets/pet/cat.webp' },
+  dog: { label: '柯基犬', emoji: '🐶', image: 'assets/pet/dog.webp' },
+}
 
 /** 每小时的状态衰减 */
 const DECAY_PER_HOUR = { hunger: 4, mood: 3, intimacy: 1 }

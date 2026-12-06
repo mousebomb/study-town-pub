@@ -1,17 +1,11 @@
 import { useState } from 'react'
 import { useGame } from '../../game/state'
 import { ITEMS, getItem } from '../../game/items'
-import { petMoodText } from '../../game/pet'
-import type { Item, PetSpecies } from '../../game/types'
+import { petMoodText, PET_SPECIES } from '../../game/pet'
+import type { Item } from '../../game/types'
 import './Pet.css'
 import Icon from '../../components/Icon'
 import ItemThumb from '../../components/ItemThumb'
-
-/** 物种展示信息 */
-const SPECIES: Record<PetSpecies, { label: string; emoji: string; image: string }> = {
-  cat: { label: '布偶猫', emoji: '🐱', image: 'assets/pet/cat.webp' },
-  dog: { label: '柯基犬', emoji: '🐶', image: 'assets/pet/dog.webp' },
-}
 
 /** 可领养的宠物：带 species 的宠物商品 */
 const ADOPTABLE = ITEMS.filter((it) => it.kind === 'pet' && it.species)
@@ -128,7 +122,7 @@ function PetHome() {
   const pet = state.save.pet
   if (!pet) return null
 
-  const sp = SPECIES[pet.species]
+  const sp = PET_SPECIES[pet.species]
   const [imgBroken, setImgBroken] = useState(false)
 
   // 已拥有的食物和玩具，按 id 合并计数。带 species 的食物只给对应物种看

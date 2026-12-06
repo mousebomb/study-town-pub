@@ -13,6 +13,11 @@ const SHOP_ICON: Record<string, IconName> = {
   'shop-furniture': 'room',
 }
 
+/** 两家服装店之间可以原地切换，不用再跑回棋盘踩格子 */
+const CLOTHING_SHOP_IDS = ['shop-basic', 'shop-star'] as const
+/** 星光衣橱的解锁等级，与棋盘格子上的 unlockLevel 保持一致 */
+const STAR_SHOP_LEVEL = 3
+
 /** 穿戴类商品在卡片上的小标签 */
 const SLOT_TAG: Record<Slot, string> = {
   outfit: '衣服',
@@ -68,6 +73,9 @@ export default function Shop() {
 
   const [tab, setTab] = useState<FurnitureTab>('ground')
   const isFurnitureShop = shop?.id === 'shop-furniture'
+  // 服装店才显示两家店的切换条
+  const isClothingShop = shop?.id === 'shop-basic' || shop?.id === 'shop-star'
+  const starLocked = state.save.player.level < STAR_SHOP_LEVEL
 
   // 只有家具店分区；其余三家店照旧一屏列完
   const visible = useMemo(() => {
@@ -105,6 +113,33 @@ export default function Shop() {
           <Icon name="coin" size={18} /> <b>{coins}</b>
         </span>
       </header>
+
+      {isClothingShop && (
+        <nav className="shop-tabs" role="tablist" aria-label="服装店">
+          {CLOTHING_SHOP_IDS.map((id) => {
+            const locked = id === 'shop-star' && starLocked
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={shop?.id === id}
+                className={`shop-tab${shop?.id === id ? ' is-active' : ''}${locked ? ' is-locked' : ''}`}
+                onClick={() => {
+                  if (locked) {
+                    dispatch({ type: 'toast', message: `星光衣橱要 ${STAR_SHOP_LEVEL} 级才开门` })
+                    return
+                  }
+                  dispatch({ type: 'openShop', shopId: id })
+                }}
+              >
+                {SHOPS[id].name}
+                {locked && <small>🔒</small>}
+              </button>
+            )
+          })}
+        </nav>
+      )}
 
       {isFurnitureShop && (
         <nav className="shop-tabs" role="tablist" aria-label="家具分区">

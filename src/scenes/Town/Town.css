@@ -61,11 +61,63 @@
 
 /* ===== 棋盘 ===== */
 .town-stage {
-  flex: 1;
+  /* 高度跟内容走（棋盘最高），剩余空间交给 margin:auto 分配，
+     这样 align-items: flex-end 能让侧栏底部正好压在棋盘底线上 */
+  flex: 0 1 auto;
+  margin: auto 0;
   min-height: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  gap: clamp(12px, 2.4vw, 28px);
+}
+
+/* 左列：合照 + 工具条 */
+.town-side {
+  flex: none;
+  width: clamp(150px, 19vw, 230px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 主界面合照：当前装扮 + 脚边宠物 */
+.town-hero {
+  flex: none;
+  width: 100%;
+}
+
+.town-hero__stage {
+  position: relative;
+  width: 100%;
+  /* 立绘是 2:3，容器跟着这个比例，脚底正好落在容器底部 */
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.town-hero__figure {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 10px 16px rgba(90, 60, 30, 0.2));
+}
+
+.town-hero__fallback {
+  font-size: clamp(60px, 9vw, 110px);
+  line-height: 1;
+}
+
+/* 宠物贴在脚边右下角 */
+.town-hero__pet {
+  position: absolute;
+  right: 1%;
+  bottom: 0;
+  width: 34%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(90, 60, 30, 0.25));
 }
 
 .town-board {
@@ -74,7 +126,11 @@
   grid-template-columns: repeat(6, 1fr);
   grid-template-rows: repeat(6, 1fr);
   gap: 6px;
-  width: min(100%, calc(100dvh - 140px), 660px);
+  /* 宽度不再吃满容器：左侧要留位置给合照，剩余空间由 flex 收缩 */
+  flex: 0 1 auto;
+  min-width: 0;
+  width: min(calc(100dvh - 140px), 660px);
+  max-width: 100%;
   aspect-ratio: 1;
   container-type: inline-size;
   border: 6px solid #f6ead4;
@@ -388,20 +444,20 @@
 
 /* ===== 底部工具条 ===== */
 .town-tools {
-  flex: none;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   gap: 8px;
+  width: 100%;
 }
 
 .btn.town-tool {
-  flex: 1 1 0;
-  max-width: 150px;
+  flex: none;
+  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 6px;
+  gap: 8px;
+  padding: 9px 10px;
   border-radius: 14px;
   font-size: 14px;
   white-space: nowrap;
@@ -431,6 +487,12 @@
   font-size: 15px;
 }
 
+.town-setting__desc {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 /* 需要占满整行的设置项（如推送地址输入）改成竖排 */
 .town-setting--stack {
   flex-direction: column;
@@ -442,21 +504,15 @@
   min-width: 0;
   padding: 7px 10px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--paper);
-  color: var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
   font-size: 13px;
 }
 
 .town-setting__input:focus {
   outline: 2px solid var(--gold);
   outline-offset: 1px;
-}
-
-.town-setting__desc {
-  margin: 2px 0 0;
-  color: var(--muted);
-  font-size: 12px;
 }
 
 .town-switch {
@@ -551,6 +607,27 @@
 
 /* ===== 窄屏 / 矮屏适配 ===== */
 @media (max-width: 720px) {
+  /* 窄屏放不下左列：棋盘中上方，工具条回到棋盘下方横排 */
+  .town-stage {
+    flex: 1;
+    margin: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .town-hero {
+    display: none;
+  }
+  /* 棋盘靠上，工具条用 margin-top:auto 贴回屏幕底部 */
+  .town-side {
+    width: 100%;
+    margin-top: auto;
+  }
+  .town-tools {
+    flex-direction: row;
+    justify-content: center;
+  }
   .town-board {
     width: min(100%, calc(100dvh - 140px), 660px);
     gap: 4px;
@@ -570,6 +647,9 @@
     border-radius: 10px;
   }
   .btn.town-tool {
+    flex: 1 1 0;
+    width: auto;
+    max-width: 150px;
     padding: 7px 4px;
     font-size: 13px;
   }
@@ -635,4 +715,60 @@
 .town-cell__lock .icon-img {
   width: 13px;
   height: 13px;
+}
+
+/* ===== 限时活动横幅：压在地图上方，点一下直接进固定关卡 ===== */
+.town-event {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffd166, #ff9d4d);
+  color: #5a3100;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 140, 60, 0.3);
+}
+
+.town-event:active {
+  transform: translateY(1px);
+}
+
+/* 「限时」小角标 */
+.town-event__badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ff5a36;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.town-event__title {
+  flex: none;
+  font-size: 15px;
+}
+
+.town-event__desc {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8a5a1a;
+}
+
+.town-event__go {
+  flex: none;
+  font-size: 13px;
+  color: #7a3b00;
 }

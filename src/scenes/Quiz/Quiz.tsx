@@ -250,6 +250,9 @@ export default function Quiz() {
 
   function backToTown() {
     clearTimer()
+    // 没结算就退出：棋子退回掷骰前的位置，这一步也不算数。
+    // 否则落到答题格后一键退出就能接着掷骰，靠反复刷圈白拿零花钱。
+    if (!result) dispatch({ type: 'abandonQuiz' })
     dispatch({ type: 'closeResult' })
     dispatch({ type: 'go', scene: 'town' })
   }

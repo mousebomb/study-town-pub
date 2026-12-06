@@ -23,6 +23,7 @@
 - 所有金币数值集中在 `src/game/economy.ts`。不要在场景里写魔法数字
 - 商品定义在 `src/game/items.ts`；存档只存物品 id，不存物品详情
 - 棋盘 20 格定义在 `src/game/board.ts`
+- 限时活动入口在 `src/game/event.ts`，读 `public/config/event.json`；文件缺失或配置不合法都当「没有活动」，不影响游戏
 - 存档键 `studyTown.save.v1`，结构见 `src/game/types.ts` 的 `SaveData`
 - 改存档结构时必须同步 `src/game/save.ts` 的 `sanitize()`，保证老存档能吃下
 
@@ -60,7 +61,21 @@
 家具在 `items.ts` 里用可选字段描述，引擎只认这个字段：
 
 ```ts
-iso?: { image: string; w: number; d: number; layer?: 'floor' | 'object' | 'wall'; scale?: number }
+iso?: {
+  image: string
+  w: number
+  d: number
+  layer?: 'floor' | 'object' | 'wall'
+  scale?: number
+  /** 墙面件：沿墙占几格 / 挂件中心离地高度（米）/ 挂件高度（米） */
+  wallW?: number
+  wallLift?: number
+  wallH?: number
+  /** 转 180° 的图，只有 quad 家具用到 */
+  altImage?: string
+  /** 是否开放 0~3 四向，目前只有椅子 / 扶手椅 */
+  quad?: boolean
+}
 ```
 
 只有 `object` 层参与碰撞：`floor`（地毯）谁都能压、也不挡谁，`wall` 挂在后墙上不走地面。
@@ -105,9 +120,14 @@ tools/composite-wall.mjs    抠白底 → 贴合矢量轮廓 → 等角剪切烘
 - 挂画画芯换名画：生图产物在 `assets-src/wall/paintings/`（批量脚本 `tools/gen-paintings.mjs`），
   挑中后走同一套合成管线出 WebP
 
-朝向 `rot: 0 | 1` 只用一套素材：`1` 表示水平镜像。2:1 等角下屏幕镜像恰好等价于格坐标 x/y 互换，
-所以地面件 `rot` 为 1 时**占地宽深同时互换**、渲染加 `scaleX(-1)`，两者天然对齐，不要只改其中一个。
-墙面件不走这条规则，见上面的 `mirrored()`。
+朝向规则：
+
+- 默认 `rot: 0 | 1`，只用一套素材，`1` 表示水平镜像。2:1 等角下屏幕镜像恰好等价于格坐标 x/y 互换，
+  所以地面件 `rot` 为 1 时**占地宽深同时互换**、渲染加 `scaleX(-1)`，两者天然对齐，不要只改其中一个
+- 少数前后不对称的小件开 `iso.quad`（当前只有椅子 / 扶手椅），`rot` 扩到 0~3：
+  2 / 3 用 `iso.altImage`（真正把模型转 180° 重渲的那张），**不能靠图片翻转**——
+  等角投影只压缩高度轴、不翻转它，直接翻会把家具上下颠倒
+- 墙面件不走这条规则，见上面的 `mirrored()`
 
 房间尺寸在 `src/game/room.ts` 的 `ROOM_COLS / ROOM_ROWS`，当前 8×8。
 
@@ -222,6 +242,9 @@ tools/composite-wall.mjs    抠白底 → 贴合矢量轮廓 → 等角剪切烘
 - 每个生成器必须返回完整 `Question`：`html` / `inputType` / `answer` / `explain` / `unitId` / `tag`
 - 选择题必须**恰好一个正确答案**且选项不重复
 - 改完题库跑 `npm run test:gen`，每个生成器 500 轮，必须全绿
+- 想让某个生成器多出题，把它包成 `{ gen, weight }`：权重几就占几张签，
+  普通生成器只占一张，所以一轮里最多出现一次。见 `src/content/index.ts` 的 `dealTickets`
+- `random` 混合模式里权重同样生效，这是有意的，不要在 random 分支把权重抹平
 
 ## 代码风格
 
@@ -240,10 +263,12 @@ tools/composite-wall.mjs    抠白底 → 贴合矢量轮廓 → 等角剪切烘
 
 ## 美术
 
-- 素材由 mbai-platform 生成（局域网 `192.168.50.8:8000`），管线见 `docs/art.md`
+- 平面素材（地图 / 服装 / 宠物 / UI / 商品缩略图）由 mbai-platform 生成（局域网 `192.168.50.8:8000`），管线见 `docs/art.md`
+- 房间家具、地面摆件、墙面件走 Blender 白膜 + GPT-Image 图集，见上面的「等角素材」
+- 地板、后墙、护墙板、墙纸纹理由引擎 SVG 现画，不是图片
 - 原始 PNG 放 `assets-src/`，**已 gitignore**；压缩后的 WebP 才进 `public/assets/`
-- 每张图的 prompt / seed / 尺寸记进 `assets-manifest.json`，保证可原样重生成
-- 角色 / 地图 / 宠物 / UI / 房间家具都已是生图素材；还没换的零星图形用 emoji 或内联 SVG 顶着，认 `TODO` 注释
+- 每张平面图的 prompt / seed / 尺寸记进 `assets-manifest.json`，家具与挂画另有 `paintings-manifest.json`，保证可原样重生成
+- 商品图放 `public/assets/item/`，等角图放 `public/assets/iso/`；`icon` / `color` 只在图片加载失败时兜底
 
 ## 站点图标
 

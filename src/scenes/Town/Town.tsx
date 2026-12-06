@@ -5,6 +5,8 @@ import { getItem } from '../../game/items'
 import { isMuted, setMuted } from '../../game/audio'
 import { getWebhook, saveWebhook } from '../../game/push'
 import { exportSave, importSave } from '../../game/save'
+import { loadEventConfig, type ActiveEvent } from '../../game/event'
+import { PET_SPECIES } from '../../game/pet'
 import { useGame } from '../../game/state'
 import type { BoardCell } from '../../game/types'
 import './Town.css'
@@ -92,6 +94,8 @@ export default function Town() {
   const pos = ((save.board.position % BOARD_SIZE) + BOARD_SIZE) % BOARD_SIZE
   // 小人用当前套装的立绘，裁成圆形头像贴在格子上
   const walkerImage = getItem(save.wardrobe.equipped.outfit ?? 'outfit-school')?.image
+  // 主界面左边的合照：同一套立绘 + 脚边的宠物
+  const petImage = save.pet ? PET_SPECIES[save.pet.species].image : null
   const need = player.level * ECON.levelExp
   const expPct = Math.min(100, Math.round((player.exp / Math.max(1, need)) * 100))
 
@@ -102,11 +106,14 @@ export default function Town() {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [centerBroken, setCenterBroken] = useState(false)
   const [walkerBroken, setWalkerBroken] = useState(false)
+  const [heroBroken, setHeroBroken] = useState(false)
   const [brokenCells, setBrokenCells] = useState<Record<number, boolean>>({})
   const [confirmReset, setConfirmReset] = useState(false)
   const [soundOff, setSoundOff] = useState(false)
   // 设置面板里正在编辑的 webhook，保存后才写 localStorage
   const [hookInput, setHookInput] = useState('')
+  // 家长配置的限时活动；没配就是 null，界面不显示
+  const [event, setEvent] = useState<ActiveEvent | null>(null)
 
   const fastRef = useRef(false)
   const aliveRef = useRef(true)
@@ -127,8 +134,19 @@ export default function Town() {
     }
   }, [])
 
-  /** 落格事件：到达终点后只触发一次 */
-  function landOn(cell: BoardCell) {
+  // 活动配置只在进小镇时读一次，改配置后刷新页面即可生效
+  useEffect(() => {
+    let alive = true
+    loadEventConfig().then((cfg) => {
+      if (alive) setEvent(cfg)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  /** 落格事件：到达终点后只触发一次。refund 是这次移动里跨过起点拿到的金币 */
+  function landOn(cell: BoardCell, refund: number) {
     switch (cell.type) {
       case 'quiz':
         dispatch({
@@ -139,6 +157,9 @@ export default function Town() {
             unitId: cell.unitId ?? 'u1',
             count: cell.count ?? 6,
             bonus: cell.bonus ?? 1,
+            // 记下掷骰前的位置，中途退出时退回原处
+            from: { position: pos, laps: save.board.laps },
+            refund,
           },
         })
         break
@@ -193,6 +214,8 @@ export default function Town() {
   /** 逐格推进，走完再结算落格 */
   function walk(path: WalkStep[]) {
     let index = 0
+    // 累计这一步跨过起点拿到的金币，退出答题时要原样扣回
+    let gained = 0
 
     const step = () => {
       if (!aliveRef.current) return
@@ -201,12 +224,13 @@ export default function Town() {
         setMoving(false)
         setFast(false)
         fastRef.current = false
-        landOn(getCell(path[path.length - 1].position))
+        landOn(getCell(path[path.length - 1].position), gained)
         return
       }
 
       const item = path[index]
       index += 1
+      gained += item.coins
       dispatch({ type: 'moveTo', position: item.position, laps: item.laps, coins: item.coins })
 
       if (item.crossed) {
@@ -266,18 +290,18 @@ export default function Town() {
     setSettingsOpen(true)
   }
 
+  function toggleSound() {
+    const next = !isMuted()
+    setMuted(next)
+    setSoundOff(next)
+  }
+
   function handleSaveHook() {
     if (saveWebhook(hookInput)) {
       dispatch({ type: 'toast', message: hookInput.trim() ? '推送地址已保存' : '已关闭成绩推送' })
     } else {
       dispatch({ type: 'toast', message: '地址填错了，要飞书机器人 webhook' })
     }
-  }
-
-  function toggleSound() {
-    const next = !isMuted()
-    setMuted(next)
-    setSoundOff(next)
   }
 
   async function handleImport(event: ChangeEvent<HTMLInputElement>) {
@@ -334,7 +358,35 @@ export default function Town() {
         <span className="town-name">🧍‍♀️ {player.name}</span>
       </header>
 
+      {event && (
+        <button
+          type="button"
+          className="town-event"
+          onClick={() =>
+            dispatch({
+              type: 'startQuiz',
+              run: {
+                // 活动不占棋盘格，用 -1 记统计
+                cellId: -1,
+                cellName: event.title,
+                unitId: event.unitId,
+                count: event.count,
+                bonus: event.bonus,
+              },
+            })
+          }
+        >
+          <span className="town-event__badge">限时</span>
+          <b className="town-event__title">{event.title}</b>
+          {event.desc && <span className="town-event__desc">{event.desc}</span>}
+          <span className="town-event__go">去练习 →</span>
+        </button>
+      )}
+
       <div className="town-stage">
+        {/* DOM 顺序是「棋盘 → 侧栏」：宽屏并排时侧栏自然落在右边，
+            手机 column 时棋盘在上、工具条在下，两边都不需要 order 反转 */}
+
         <div className="town-board">
           {/* 草地纹理铺在格子缝隙里，加载失败就退回纯色底 */}
           <img
@@ -472,30 +524,59 @@ export default function Town() {
             )}
           </div>
         </div>
-      </div>
 
-      <nav className="town-tools">
-        <button type="button" className="btn town-tool" onClick={() => dispatch({ type: 'go', scene: 'wardrobe' })}>
-          <Icon name="wardrobe" size={19} />
-          衣柜
-        </button>
-        <button type="button" className="btn town-tool" onClick={() => dispatch({ type: 'go', scene: 'pet' })}>
-          <Icon name="pet" size={19} />
-          宠物
-        </button>
-        <button type="button" className="btn town-tool" onClick={() => dispatch({ type: 'go', scene: 'room' })}>
-          <Icon name="room" size={19} />
-          房间
-        </button>
-        <button type="button" className="btn town-tool" onClick={() => dispatch({ type: 'go', scene: 'mistakes' })}>
-          <Icon name="mistakes" size={19} />
-          错题本
-        </button>
-        <button type="button" className="btn town-tool" onClick={openSettings}>
-          <Icon name="settings" size={19} />
-          设置
-        </button>
-      </nav>
+        <aside className="town-side">
+          <section className="town-hero" aria-label="我和小伙伴的合照">
+            <div className="town-hero__stage">
+              {walkerImage && !heroBroken ? (
+                <img
+                  className="town-hero__figure"
+                  src={assetUrl(walkerImage)}
+                  alt="角色立绘"
+                  onError={() => setHeroBroken(true)}
+                />
+              ) : (
+                <span className="town-hero__fallback" aria-hidden>
+                  🧍‍♀️
+                </span>
+              )}
+              {petImage && (
+                <img
+                  className="town-hero__pet"
+                  src={assetUrl(petImage)}
+                  alt="我的宠物"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none'
+                  }}
+                />
+              )}
+            </div>
+          </section>
+
+          <nav className="town-tools">
+            <button type="button" className="btn town-tool" onClick={() => dispatch({ type: 'go', scene: 'wardrobe' })}>
+              <Icon name="wardrobe" size={19} />
+              衣柜
+            </button>
+            <button type="button" className="btn town-tool" onClick={() => dispatch({ type: 'go', scene: 'pet' })}>
+              <Icon name="pet" size={19} />
+              宠物
+            </button>
+            <button type="button" className="btn town-tool" onClick={() => dispatch({ type: 'go', scene: 'room' })}>
+              <Icon name="room" size={19} />
+              房间
+            </button>
+            <button type="button" className="btn town-tool" onClick={() => dispatch({ type: 'go', scene: 'mistakes' })}>
+              <Icon name="mistakes" size={19} />
+              错题本
+            </button>
+            <button type="button" className="btn town-tool" onClick={openSettings}>
+              <Icon name="settings" size={19} />
+              设置
+            </button>
+          </nav>
+        </aside>
+      </div>
 
       {settingsOpen && (
         <div className="modal-mask" onClick={() => setSettingsOpen(false)}>

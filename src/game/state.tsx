@@ -23,6 +23,10 @@ export interface QuizRun {
   /** 错题重练：直接使用这里给的题目，不再现场出题 */
   retry?: boolean
   questions?: Question[]
+  /** 掷骰前的位置：答题中途退出时退回这里，避免靠逃课推进棋盘刷圈 */
+  from?: { position: number; laps: number }
+  /** 这一步经过起点拿到的金币，中途退出时一并扣回 */
+  refund?: number
 }
 
 export interface GameState {
@@ -39,6 +43,7 @@ export type Action =
   | { type: 'openShop'; shopId: string }
   | { type: 'startQuiz'; run: QuizRun }
   | { type: 'finishQuiz'; result: QuizResult }
+  | { type: 'abandonQuiz' }
   | { type: 'closeResult' }
   | { type: 'moveTo'; position: number; laps: number; coins: number }
   | { type: 'addCoins'; amount: number }
@@ -113,6 +118,25 @@ function reducer(state: GameState, action: Action): GameState {
 
     case 'closeResult':
       return { ...state, result: null }
+
+    /**
+     * 答题中途退出：棋子退回掷骰前的位置，跨过起点拿的钱也收回。
+     * 不这么做的话，落到答题格后一键退出就能继续掷骰子，靠反复刷圈白拿零花钱。
+     */
+    case 'abandonQuiz': {
+      const run = state.quiz
+      if (!run?.from) return { ...state, quiz: null }
+      const save: SaveData = {
+        ...state.save,
+        board: run.from,
+        player: {
+          ...state.save.player,
+          // 兜底不小于 0：这一步的钱可能已经被花掉
+          coins: Math.max(0, state.save.player.coins - (run.refund ?? 0)),
+        },
+      }
+      return { ...state, save, quiz: null }
+    }
 
     case 'patchSave':
       return { ...state, save: action.data }

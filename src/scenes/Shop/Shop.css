@@ -434,3 +434,13 @@
   color: var(--ink, #4a3b2c);
   box-shadow: 0 3px 0 rgba(201, 162, 92, 0.35);
 }
+
+/* 服装店切换条里，未解锁的那家变灰 */
+.shop-tab.is-locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.shop-tab.is-locked:hover {
+  transform: none;
+}

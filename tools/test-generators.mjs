@@ -37,7 +37,9 @@ for (const unit of CONTENT.units) {
     fail(unit.id, '-', 0, '单元字段不完整')
     continue
   }
-  for (const gen of unit.gens) {
+  for (const item of unit.gens) {
+    // 生成器可能被包成 { gen, weight }，取出本体再跑
+    const gen = typeof item === 'function' ? item : item.gen
     for (let i = 0; i < ROUNDS; i++) {
       const q = gen()
       checked++

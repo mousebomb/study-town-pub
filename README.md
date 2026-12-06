@@ -4,7 +4,9 @@
 
 ![小镇全景](./docs/screenshots/town.webp)
 
-掷骰子走格子 → 答数学题赚金币 → 商店买衣服 / 宠物用品 / 家具 → 在试衣间和房间里看到自己的积累。
+掷骰子走格子 → 答数学题赚金币 → 商店买衣服 / 宠物用品 / 家具 / 地板墙纸 → 在试衣间和等角房间里看到自己的积累。
+
+错题可以进错题本重练；家长还能用一份静态 JSON 配限时活动，首页顶部直接出现活动横幅。
 
 - 在线试玩：<https://mousebomb.github.io/study-town-pub/>
 - 美术与生图管线：[`docs/art.md`](./docs/art.md)
@@ -52,22 +54,24 @@ npm run test:iso     # 等角引擎的投影 / 反投影 / 占地图校验
 
 ```
 src/
-├── game/            通用引擎：棋盘、骰子、经济、存档、宠物、房间
+├── game/            通用引擎：棋盘、经济、存档、宠物、房间、限时活动
 │   ├── types.ts       所有核心类型
-│   ├── save.ts        localStorage 存档 + 导出导入
+│   ├── save.ts        localStorage 存档 + 导出导入 + 老存档迁移
 │   ├── state.tsx      useReducer + Context + 防抖存档
 │   ├── board.ts       20 格棋盘
 │   ├── economy.ts     全部金币数值
-│   ├── items.ts       商品目录
+│   ├── items.ts       商品目录（服装 / 宠物用品 / 食物 / 家具 / 材质）
 │   ├── pet.ts         宠物状态衰减与效果
-│   ├── room.ts        房间摆放规则（地面格 + 墙面两套坐标）
-│   ├── iso/          通用等角地图引擎：投影、地板、两面后墙
+│   ├── room.ts        房间占格、碰撞、墙面挂点规则
+│   ├── event.ts       限时活动配置（读 public/config/event.json，可选）
+│   ├── iso/           通用等角地图引擎（投影、排序、地板、墙面、家具层）
 │   ├── audio.ts       鼓励语音
-│   └── push.ts        答题结算推送到飞书（可选）
-├── content/         四年级题库（换学年时整体替换这一层）
-│   ├── types.ts       ContentPack / Generator 接口
-│   ├── index.ts       内容包汇总 + 出题
-│   └── grade4a/       5 个单元，共 27 个生成器
+│   └── push.ts        答题结算推送（可选）
+├── content/         四年级题库（明年换五年级时整体替换这一层）
+│   ├── types.ts       ContentPack / Unit / Generator / WeightedGen 接口
+│   ├── index.ts       内容包汇总 + 抽题（支持生成器权重）
+│   └── grade4a/       5 个单元，共 33 个生成器（u4 里有一个加权）
+├── components/      Icon / ItemThumb / Toast
 └── scenes/          Town / Quiz / Shop / Wardrobe / Pet / Room / Mistakes
 ```
 
@@ -77,8 +81,9 @@ src/
 
 - 所有金币数值集中在 `src/game/economy.ts`，不散落到场景里
 - 商品定义在 `src/game/items.ts`，存档只存物品 id，不存物品详情
+- 家具、墙面件、地板墙纸都是商品：家具进 `room.layout`，材质进 `room.floor` / `room.wallpaper`
 - 存档键 `studyTown.save.v1`，写盘有 500ms 防抖；改结构时必须同步 `save.ts` 的 `sanitize()`
-- 题目全部由生成器现场产出，不是固定题库
+- 题目全部由生成器现场产出，不是固定题库；想让某个生成器多出题，把它包成 `{ gen, weight }`
 - 场景各自带一个 CSS 文件，类名加场景前缀，避免互相污染
 - 房间是等角（2:1）房间：一格 = 0.6 米，地面和墙纸按样式参数现画 SVG，换配色不需要出素材
 
@@ -100,6 +105,28 @@ src/
 ```bash
 npm run test:gen     # 每个生成器 500 轮，字段完整 / 答案非空 / 选择题唯一解
 ```
+
+生成器可以加权：`{ gen: g4SwapDist, weight: 3 }` 表示它在抽签池里占 3 张签，
+一轮里可能多出几道；普通生成器只占 1 张，最多出现一次。`random` 混合模式里权重同样生效。
+
+## 限时活动（可选）
+
+在 `public/config/event.json` 写一段配置，首页顶部就会出现活动横幅，点一下直接进固定关卡：
+
+```json
+{
+  "active": true,
+  "title": "运算律特训",
+  "desc": "仅限本周 · 1.5 倍奖励",
+  "unitId": "u4",
+  "count": 6,
+  "bonus": 1.5,
+  "until": "2026-12-13"
+}
+```
+
+文件缺失、格式不对、过了 `until` 日期，都当没有活动处理，不影响游戏。这份文件随构建发布，
+改完重新构建即可，不需要动代码。仓库默认不带这份配置。
 
 ## 成绩推送（可选）
 
@@ -124,7 +151,8 @@ npm run test:gen     # 每个生成器 500 轮，字段完整 / 答案非空 / �
 
 角色、地图、宠物、UI 由 [mbai-platform](https://github.com/mousebomb/mbai-platform)（局域网 `192.168.50.8:8000`）生成，管线与 prompt 见 [docs/art.md](./docs/art.md)。
 
-- 角色：整身立绘（校服 + 换装），`public/assets/outfit/*.webp`
+- 角色：整身立绘（校服 + 换装，含国风典藏套装），`public/assets/outfit/*.webp`
+- 商品缩略图：`public/assets/item/*.webp`，商店与房间共用
 - 地图：建筑、地面、点缀、中央小镇全景，`public/assets/map/*.webp`
 - 宠物：猫 / 狗，`public/assets/pet/*.webp`
 - UI：金币、星星、骰子、宝箱、锁，`public/assets/ui/*.webp`

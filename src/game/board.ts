@@ -39,7 +39,17 @@ export const BOARD: BoardCell[] = [
     desc: '随机抽单元，金币 ×1.5',
     image: 'assets/map/icon-rainbow.webp',
   },
-  { id: 15, type: 'chance', name: '幸运风车', icon: '🎡', desc: '运气好就有金币', image: 'assets/map/icon-windmill.webp' },
+  {
+    id: 15,
+    type: 'quiz',
+    name: '运算律特训',
+    icon: '⚔️',
+    unitId: 'u4',
+    count: 6,
+    bonus: 1.2,
+    desc: '交换律和结合律，多练几道',
+    image: 'assets/map/icon-arena.webp',
+  },
   { id: 16, type: 'pet', name: '宠物乐园', icon: '🐈', desc: '去看看小家伙', image: 'assets/pet/cat.webp' },
   {
     id: 17,

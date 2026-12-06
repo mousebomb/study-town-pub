@@ -75,9 +75,18 @@ export default function Wardrobe() {
         <section className="wardrobe-panel">
           <div className="wardrobe-panel-head">
             <h2>衣柜</h2>
-            <button type="button" className="btn btn--primary btn--sm" onClick={save} disabled={!dirty}>
-              保存搭配
-            </button>
+            <div className="row">
+              <button
+                type="button"
+                className="btn btn--sm"
+                onClick={() => dispatch({ type: 'openShop', shopId: 'shop-basic' })}
+              >
+                去服装店
+              </button>
+              <button type="button" className="btn btn--primary btn--sm" onClick={save} disabled={!dirty}>
+                保存搭配
+              </button>
+            </div>
           </div>
 
           <div className="wardrobe-grid">
